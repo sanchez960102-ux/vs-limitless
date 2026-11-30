@@ -30,6 +30,7 @@
 
 <section class="hero">
   <img class="hero-img" src="img/vic-corriendo-frente.jpg" alt="Vic corriendo por una calle arbolada" width="1080" height="1350">
+  <img class="hero-img hero-luz" src="img/vic-corriendo-frente.jpg" alt="" aria-hidden="true" width="1080" height="1350">
   <div class="hero-shade"></div>
   <div class="hero-in wrap">
     <p class="kicker"><span class="punto"></span>Equipo Limitless · 10 lugares fundador</p>
@@ -62,13 +63,25 @@
   </div>
 </section>
 
-<section class="banda banda-bici" aria-label="Vic compitiendo en duatlón">
-  <img src="img/vic-bici-barrido.jpg" alt="Vic en posición aerodinámica sobre la bici durante un duatlón" width="2000" height="1055" loading="lazy">
-  <div class="banda-txt wrap">
-    <p class="kicker"><span class="punto"></span>Duatlón Michatoya Pacífico</p>
-    <h2 class="h-xl">Entreno lo<br>que te pido.</h2>
+<section class="recorrido" id="recorrido" aria-label="De la salida a la meta">
+  <div class="rec-escena">
+    <figure class="rec-cuadro activo" data-i="0"><img src="img/rec-1-evaluacion.jpg" alt="Vic corriendo solo en un camino abierto" width="1800" height="1002"></figure>
+    <figure class="rec-cuadro" data-i="1"><img src="img/rec-2-plan.jpg" alt="Vic en bici con un volcán al fondo" width="1780" height="1000" loading="lazy"></figure>
+    <figure class="rec-cuadro" data-i="2"><img src="img/vic-bici-barrido.jpg" alt="Vic en posición aerodinámica a toda velocidad" width="2000" height="1055" loading="lazy"></figure>
+    <figure class="rec-cuadro" data-i="3"><img src="img/rec-4-meta.jpg" alt="Vic sonriendo en el tramo final de carrera" width="1600" height="900" loading="lazy"></figure>
+    <div class="rec-txt wrap">
+      <p class="kicker"><span class="punto"></span>De la salida a la meta</p>
+      <h2 class="h-xl">Entreno lo<br>que te pido.</h2>
+      <ol class="rec-pasos">
+        <li class="activo"><span>01</span><b>Te evalúo</b><p>Anamnesis, tests y tus zonas personales antes del primer entreno.</p></li>
+        <li><span>02</span><b>Tu plan</b><p>Semana a semana en la app, con cargas, ritmos y video de cada ejercicio.</p></li>
+        <li><span>03</span><b>Ajusto</b><p>Leo tus datos y muevo el plan antes de que te estanques.</p></li>
+        <li><span>04</span><b>Llegas</b><p>A tu meta, con números que lo prueban.</p></li>
+      </ol>
+    </div>
+    <div class="rec-barra" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <span class="banda-credito">Foto: RunGuate · Duatlón Michatoya Pacífico</span>
   </div>
-  <span class="banda-credito">Foto: RunGuate</span>
 </section>
 
 <section class="metodo" id="metodo">
@@ -189,6 +202,11 @@
   <span class="banda-credito">Foto: RunGuate</span>
 </section>
 
+<section class="seccion-planes" id="planes-fondo-wrap"><div class="planes-fondo" aria-hidden="true">
+  <img data-plan="Base" src="img/app/fuerza.jpg" alt="" loading="lazy">
+  <img data-plan="Limitless" src="img/vic-carrera.jpg" alt="" loading="lazy">
+  <img data-plan="Élite" src="img/rec-2-plan.jpg" alt="" loading="lazy">
+</div>
 <section class="wrap seccion" id="planes">
   <header class="sec-head">
     <p class="eyebrow"><span>07</span>Planes</p>
@@ -250,6 +268,7 @@
     </article>
 
   </div>
+</section>
 </section>
 
 <section class="metodo" id="como">
@@ -396,6 +415,7 @@
 <script src="app.js"></script>
 <script src="promo.js"></script>
 <script src="configurador.js"></script>
+<script src="efectos.js"></script>
 <script type="module" src="calculadora.js"></script>
 </body>
 </html>
