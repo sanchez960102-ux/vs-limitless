@@ -422,3 +422,10 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 .cargando-img{font-size:13px;color:var(--tinta-tenue)}
 @media (prefers-reduced-motion:reduce){.membresia{transform:none}}
 .mb-no{font:500 15px/1 var(--texto);letter-spacing:.08em;margin-right:8px;vertical-align:.95em;color:rgba(242,239,234,.7)}
+.comer{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit}
+.comer .ico{flex:none}
+.comer-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.comer-txt small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-tenue)}
+.comer-txt b{font-size:17px;font-weight:600}
+.comer-txt span{font-size:14px;line-height:1.5;color:var(--tinta-suave)}
+.comer-txt em{font-style:normal;font-size:13px;color:var(--rojo-texto);margin-top:4px}

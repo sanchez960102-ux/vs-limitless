@@ -245,10 +245,12 @@ function pintarMarco() {
       ${yo.pagado_hasta ? `<div class="burbuja"><small>Mensualidad</small>${pago.tipo === 'gracia' ? 'Vencida el ' : 'Pagada hasta el '}${fechaLarga(yo.pagado_hasta)}</div>` : ''}
       ${['gracia', 'por_vencer'].includes(pago.tipo) ? bloqueComoPagar() : ''}
       ${yo.objetivo ? `<div class="burbuja"><small>Mi objetivo</small>${esc(yo.objetivo)}</div>` : ''}
+      <a class="btn btn-linea btn-full btn-pill" href="#/nutricion" id="ir-nutri">Guía de nutrición</a>
       <div class="incluye"><small>Tu plan incluye</small>
         <p>✓ Check-in ${permisos(yo.plan).checkin.nombre} · ✓ Progresión de cargas · ✓ Mapa corporal · ✓ Tests</p>
         ${['tecnicaVideo', 'videollamada'].map(f => puede(yo.plan, f) ? `<p>✓ ${NOMBRES[f]}</p>` : `<p class="falta">${ICONOS.candado} ${NOMBRES[f]} · ${textoCandado(f)}</p>`).join('')}</div>
       <button class="btn btn-linea btn-full btn-pill" id="salir">Cerrar sesión</button></div>`, d => {
+    $('#ir-nutri', d).onclick = () => d.close();
     $('#salir', d).onclick = async () => { d.close(); await db.salir(); location.hash = ''; arrancar(); };
   });
 }
@@ -309,7 +311,11 @@ function tarjetaEntreno(s, { grande = false, etiqueta } = {}) {
 /* --------------------------------------------------------------- Hoy */
 async function vistaHoy(v) {
   if (!bloque) {
-    v.innerHTML = `<div class="card">${vacio('Tu plan se está preparando', 'Vic está armando tu primer bloque. Lo verás aquí en menos de 48 horas.')}</div>`;
+    v.innerHTML = `<div class="card">${vacio('Tu plan se está preparando', 'Vic está armando tu primer bloque. Lo verás aquí en menos de 48 horas.')}</div>
+      <p class="sec-t">Mientras tanto</p>
+      <a class="rapido ancho" href="#/nutricion"><span class="ico rojo">${ICONOS.nutricion}</span><span>Guía de nutrición<small>Empieza por tu plato: proteína, hidratación y qué comer al entrenar</small></span></a>
+      <a class="rapido ancho" href="#/membresia"><span class="ico hueso">${ICONOS.membresia}</span><span>Miembro ${numeroTxt(yo.numero)}${esFundador(yo) ? ' · Fundador' : ''}<small>Tu tarjeta del Equipo Limitless</small></span></a>
+      <a class="rapido ancho" href="#/checkin"><span class="ico hueso">${ICONOS.checkin}</span><span>Check-in<small>Cuéntame cómo llegas a tu primera semana</small></span></a>`;
     return;
   }
   const semana = semanaActual(bloque);
@@ -357,6 +363,8 @@ async function vistaHoy(v) {
       ${tarjetaEntreno(siguiente, { grande: true, etiqueta: siguiente === deHoy ? 'Hoy' : 'Siguiente · ' + DIAS[siguiente.dia - 1] })}`
       : `<div class="card">${vacio('Semana completa', 'Cumpliste todas tus sesiones. Descansa y prepárate para la siguiente.')}</div>`}
 
+    ${tarjetaComer(siguiente, siguiente && siguiente === deHoy)}
+
     <p class="sec-t">Accesos rápidos</p>
     <div class="rapidos">
       <a class="rapido" href="${siguiente ? '#/sesion/' + siguiente.id : '#/plan'}"><span class="ico rojo">${ICONOS.play}</span><span>Empezar sesión<small>${siguiente ? esc(siguiente.titulo) : 'Ver plan'}</small></span></a>
@@ -367,7 +375,6 @@ async function vistaHoy(v) {
       <a class="rapido" href="#/progreso"><span class="ico hueso">${ICONOS.progreso}</span><span>Mi progreso<small>${regs.filter(r => r.completada).length} sesiones</small></span></a>
     </div>
     <a class="rapido ancho" href="#/membresia"><span class="ico ${hoyDia === 7 ? 'rojo' : 'hueso'}">${ICONOS.membresia}</span><span>Miembro ${numeroTxt(yo.numero)}${esFundador(yo) ? ' · Fundador' : ''}<small>${hoyDia === 7 ? 'Tu semana está lista para compartir' : 'Tu tarjeta y tu semana en números'}</small></span></a>
-    <a class="rapido ancho" href="#/nutricion"><span class="ico hueso">${ICONOS.nutricion}</span><span>Guía de nutrición<small>Porciones, hidratación y qué comer alrededor del entreno</small></span></a>
     ${puede(yo.plan, 'videollamada')
       ? (linkVideollamada() ? `<a class="rapido ancho" href="${linkVideollamada()}" target="_blank" rel="noopener"><span class="ico rojo">${ICONOS.llamada}</span><span>Videollamada con Vic<small>Cada ${permisos(yo.plan).videollamada.cadaDias} días · toca para agendar</small></span></a>` : '')
       : `<div class="rapido ancho bloqueado"><span class="ico">${ICONOS.candado}</span><span>Videollamada con Vic<small>${textoCandado('videollamada')}</small></span></div>`}`;
@@ -597,6 +604,23 @@ async function vistaCheckin(v) {
       aviso('Check-in enviado. Vic te responde pronto.'); enrutar();
     } catch (err) { btn.disabled = false; aviso('No se pudo enviar. Intenta de nuevo.', 'error'); }
   };
+}
+
+// Qué comer para la sesión que sigue: un consejo corto según el tipo, con liga a la guía completa
+function tarjetaComer(ses, esHoy) {
+  const tipo = ses?.tipo || 'descanso';
+  const C = {
+    fuerza: ['Come para levantar', 'De 1 a 3 horas antes, carbohidrato con algo de proteína: avena con banano o tortilla con huevo. Después, tu palma de proteína y tu porción de carbohidrato.'],
+    carrera: ['Come para correr', 'Llega con carbohidrato y poca fibra: pan con crema de maní o un banano. Si la sesión pasa de 75 minutos, lleva de 30 a 60 g de carbohidrato por hora.'],
+    bici: ['Come para rodar', 'Desayuna carbohidrato y lleva agua de sobra. En salidas de más de 75 minutos, come cada 30 a 45 minutos: banano, gel o bebida deportiva.'],
+    movilidad: ['Día ligero', 'Hoy no necesitas comer distinto. Aprovecha para asegurar tu proteína en cada comida y tu agua base.'],
+    mixta: ['Come para una sesión mixta', 'Carbohidrato con algo de proteína de 1 a 3 horas antes. Después, proteína y carbohidrato para recuperar lo de fuerza y lo de resistencia.'],
+    descanso: ['Día de recuperación', 'Recuperar también se come: proteína en cada comida, verduras y agua. El carbohidrato, según tu hambre.']
+  }[tipo] || ['Come para entrenar', 'Carbohidrato con algo de proteína antes, y proteína con carbohidrato después.'];
+  return `<a class="card comer" href="#/nutricion">
+    <span class="ico rojo">${ICONOS.nutricion}</span>
+    <span class="comer-txt"><small>${ses ? (esHoy ? 'Nutrición · hoy' : 'Nutrición · siguiente sesión') : 'Nutrición'}</small><b>${C[0]}</b><span>${C[1]}</span><em>Ver guía de nutrición →</em></span>
+  </a>`;
 }
 
 /* ---------------------------------------------------------- Nutrición */
