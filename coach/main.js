@@ -354,7 +354,7 @@ function activarVideos(v) {
 /* -------------------------------------------------------------- Miembro */
 async function vistaMiembro(v, id, tab = 'plan') {
   const m = await db.miembro(id);
-  const tabs = [['plan', 'Plan'], ['anamnesis', 'Anamnesis'], ['composicion', 'Composición'], ['cargas', 'Cargas'], ['tests', 'Tests'], ['checkins', 'Check-ins'], ['videos', 'Videos'], ['registros', 'Registros'], ['progreso', 'Progreso'], ['pagos', 'Pagos']]
+  const tabs = [['plan', 'Plan'], ['anamnesis', 'Anamnesis'], ['composicion', 'Composición'], ['nutricion', 'Nutrición'], ['cargas', 'Cargas'], ['tests', 'Tests'], ['checkins', 'Check-ins'], ['videos', 'Videos'], ['registros', 'Registros'], ['progreso', 'Progreso'], ['pagos', 'Pagos']]
     .filter(([k]) => k !== 'videos' || puede(m.plan, 'tecnicaVideo'));
   v.innerHTML = `
     <a class="link" href="#/miembros">← Miembros</a>
@@ -388,11 +388,54 @@ async function vistaMiembro(v, id, tab = 'plan') {
     };
   });
   const p = $('#panel'); cargando(p);
-  const paneles = { plan: panelPlan, checkins: panelCheckins, videos: panelVideos, registros: panelRegistros, progreso: panelProgreso, pagos: panelPagos, anamnesis: panelAnamnesis, tests: panelTests, cargas: panelCargas, composicion: panelComposicion };
+  const paneles = { plan: panelPlan, checkins: panelCheckins, videos: panelVideos, registros: panelRegistros, progreso: panelProgreso, pagos: panelPagos, anamnesis: panelAnamnesis, tests: panelTests, cargas: panelCargas, composicion: panelComposicion, nutricion: panelNutricion };
   await (paneles[tab] || panelPlan)(p, m);
 }
 
 /* -------------------------------------------------------- Composición */
+async function panelNutricion(p, m) {
+  const [an, meds] = await Promise.all([db.anamnesis(m.id).catch(() => null), db.composicion(m.id).catch(() => [])]);
+  const d = an?.datos || {};
+  const ult = meds.at(-1);
+  const peso = Number(ult?.peso || d.peso) || null;
+  const r5 = x => Math.round(x / 5) * 5;
+  const condiciones = (d.condiciones || []).filter(c => c !== 'Ninguna');
+  const meds_ = d.medicamentos && !/^ningun/i.test(d.medicamentos.trim()) ? d.medicamentos : '';
+  const embarazo = ['Embarazada', 'Posparto'].includes(d.embarazo) ? d.embarazo : '';
+  const cuidado = condiciones.length || meds_ || embarazo;
+  const dato = (t, v) => `<div class="cifra"><span class="num" style="font-size:28px">${v || '—'}</span><small>${t}</small></div>`;
+  const fila = (t, v) => v ? `<div class="fila"><div class="fila-cuerpo"><p class="fila-s" style="margin:0">${t}</p><p class="fila-t" style="margin:2px 0 0">${esc(v)}</p></div></div>` : '';
+  const nombre = esc((m.nombre || '').split(' ')[0] || 'tu miembro');
+  p.innerHTML = `
+    ${cuidado ? `<div class="tarjeta" style="border-color:var(--rojo);max-width:760px"><p class="eyebrow" style="color:var(--rojo-texto)">Antes de orientarle</p>
+      <p style="margin:6px 0 0">${[condiciones.length ? 'Condiciones: ' + esc(condiciones.join(', ')) : '', meds_ ? 'Medicamentos: ' + esc(meds_) : '', embarazo ? esc(embarazo) : ''].filter(Boolean).join(' · ')}</p>
+      <p class="suave" style="margin:6px 0 0">Su guía ya le pide confirmar las pautas con su médico o nutricionista.</p></div>` : ''}
+    <div class="cifras-4" style="max-width:760px">
+      ${dato('Peso de referencia' + (ult ? ' · InBody' : d.peso ? ' · anamnesis' : ''), peso ? peso + ' kg' : '')}
+      ${dato('Proteína al día', peso ? `${r5(peso * 1.6)}–${r5(peso * 2.2)} g` : '')}
+      ${dato('Agua base', peso ? (peso * 0.035).toFixed(1) + ' L' : '')}
+      ${dato('% de grasa', ult?.pct_grasa ? ult.pct_grasa + '%' : '')}
+    </div>
+    <div class="tarjeta" style="max-width:760px">
+      <p class="eyebrow">Sus hábitos · anamnesis</p>
+      ${an ? `<div class="lista" style="margin-top:10px">${fila('Objetivo', d.objetivo)}${fila('Alimentación', d.alimentacion)}${fila('Agua al día', d.agua)}${fila('Sueño', d.sueno ? d.sueno + ' horas' : '')}${fila('Estrés', d.estres ? d.estres + ' de 10' : '')}${fila('Alcohol', d.alcohol)}${fila('Tabaco', d.tabaco)}</div>`
+        : '<p class="tenue" style="margin:8px 0 0">Aún no completa su anamnesis.</p>'}
+    </div>
+    <form class="tarjeta form" id="f-nutri" style="max-width:760px">
+      <div><p class="eyebrow">Tu nota para ${nombre}</p><h2 class="h2">Lo que más le va a sumar</h2>
+        <p class="suave" style="margin:6px 0 0">Aparece arriba de su guía de nutrición, firmada por ti. Mantenla como guía: hábitos y prioridades, no menús ni cantidades exactas.</p></div>
+      <label>Nota<textarea name="nota_nutricion" rows="5" maxlength="1500" placeholder="Ej. Tu prioridad estas 4 semanas: proteína en el desayuno y llegar a 2.5 L de agua. El resto de la guía, después.">${esc(m.nota_nutricion || '')}</textarea></label>
+      <div class="grid2"><button class="btn btn-rojo" type="submit">Guardar nota</button>${m.nota_nutricion ? '<button class="btn btn-linea" type="button" id="quitar-nota">Quitar nota</button>' : '<span></span>'}</div>
+    </form>
+    <p class="tenue" style="font-size:13px;max-width:760px;margin:0">${nombre} ve además la guía general: plato con la mano, proteína, hidratación, antes y después de entrenar, carreras largas y hábitos. Las cifras de proteína y agua se calculan con su último peso.</p>`;
+  const guardar = async nota => {
+    try { await db.actualizarMiembro(m.id, { nota_nutricion: nota }); m.nota_nutricion = nota; aviso(nota ? 'Nota guardada' : 'Nota quitada'); panelNutricion(p, m); }
+    catch { aviso('No se pudo guardar.', 'error'); }
+  };
+  $('#f-nutri', p).onsubmit = e => { e.preventDefault(); guardar((datosForm(e.target).nota_nutricion || '').trim() || null); };
+  const q_ = $('#quitar-nota', p); if (q_) q_.onclick = () => guardar(null);
+}
+
 async function panelComposicion(p, m, editar = null) {
   const meds = await db.composicion(m.id);
   const f = iso => new Date(iso + 'T12:00:00').toLocaleDateString('es-GT', { day: 'numeric', month: 'short', year: 'numeric' });

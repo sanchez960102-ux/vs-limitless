@@ -260,7 +260,7 @@ function crearDemo() {
   const iso = d => d.toISOString().slice(0, 10);
 
   const coach = { id: 'coach', correo: 'laf.victor.sanchez@gmail.com', nombre: 'Vic Sánchez', rol: 'coach', created_at: hace(30) };
-  const ana = { id: 'ana', correo: 'carlos@ejemplo.com', nombre: 'Carlos López', rol: 'miembro', plan: 'Limitless', estado: 'activo', tarifa: 450, tarifa_etiqueta: 'Precio fundador', numero: 7, pagado_hasta: iso(new Date(Date.now() - 2 * 86400000)), objetivo: 'Correr mis primeros 10K en abril', created_at: hace(20) };
+  const ana = { id: 'ana', correo: 'carlos@ejemplo.com', nombre: 'Carlos López', rol: 'miembro', plan: 'Limitless', estado: 'activo', tarifa: 450, tarifa_etiqueta: 'Precio fundador', numero: 7, nota_nutricion: 'Tu prioridad estas 4 semanas: proteína en el desayuno y llegar a 2.5 L de agua los días de carrera. Lo demás de la guía, después.', pagado_hasta: iso(new Date(Date.now() - 2 * 86400000)), objetivo: 'Correr mis primeros 10K en abril', created_at: hace(20) };
   const luis = { id: 'luis', correo: 'luis@ejemplo.com', nombre: 'Luis Méndez', rol: 'miembro', plan: 'Base', estado: 'activo', numero: 9, pagado_hasta: iso(new Date(Date.now() + 18 * 86400000)), objetivo: 'Ganar músculo', created_at: hace(12) };
   const db = {
     perfiles: [coach, ana, luis,

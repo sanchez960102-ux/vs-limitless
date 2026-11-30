@@ -633,6 +633,7 @@ async function vistaNutricion(v) {
   const sec = (titulo, cuerpo, abierta = false) => `<details class="card guia-sec" ${abierta ? 'open' : ''}><summary>${titulo}</summary><div class="guia-cuerpo">${cuerpo}</div></details>`;
   v.innerHTML = `
     <div class="top-bar"><button class="btn-redondo" type="button" onclick="history.back()" aria-label="Volver">←</button><h1>Guía de nutrición</h1></div>
+    ${yo.nota_nutricion ? notaVic('Para ti, de Vic', yo.nota_nutricion) : ''}
     ${notaVic('De Vic', 'Esta guía no es una dieta ni un plan de alimentación. Son los principios que uso para que comas en función de tu entrenamiento sin pesar comida ni prohibirte nada. Empieza por uno y suma el siguiente cuando ya te salga solo.')}
     ${cuidado ? `<div class="desbalance"><b>Antes de aplicar esta guía</b><span>Por lo que indicaste en tu anamnesis, confirma estas pautas con tu médico o con un nutricionista.</span></div>` : ''}
     ${peso ? `<div class="stats nutri">
