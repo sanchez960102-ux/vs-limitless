@@ -734,8 +734,10 @@ async function vistaCobros(v) {
   $$('tr[data-id]', v).forEach(tr => tr.onclick = () => { location.hash = '#/miembro/' + tr.dataset.id + '/pagos'; });
 }
 
-async function panelPlan(p, m, semSel) {
-  const bloque = await db.bloqueActivo(m.id);
+async function panelPlan(p, m, semSel, bloqueSel) {
+  const [activo, todos] = await Promise.all([db.bloqueActivo(m.id), db.bloques(m.id).catch(() => [])]);
+  const bloque = (bloqueSel && todos.find(b => b.id === bloqueSel)) || activo;
+  const esActivo = bloque && activo && bloque.id === activo.id;
   if (!bloque) {
     const lunes = lunesDe(); if (new Date().getDay() !== 1) lunes.setDate(lunes.getDate() + 7);
     p.innerHTML = `<div class="tarjeta form" style="max-width:520px"><div><p class="eyebrow">Sin plan activo</p><h2 class="h2">Crear primer bloque</h2></div>
@@ -752,16 +754,22 @@ async function panelPlan(p, m, semSel) {
     };
     return;
   }
-  const actual = semanaActual(bloque); const semana = semSel || actual;
+  const actual = esActivo ? semanaActual(bloque) : null; const semana = Math.min(semSel || actual || 1, bloque.semanas);
   const sesiones = await db.sesionesSemana(bloque.id, semana);
   const hoyDia = diaSemanaHoy();
+  const vacia = !sesiones.length;
   p.innerHTML = `
+    ${todos.length > 1 ? `<div class="bloques-sel"><span class="eyebrow">Bloques</span>${todos.map(b => `<button type="button" class="chip ${b.id === bloque.id ? 'chip-sel' : ''}" data-blq="${b.id}">${esc(b.nombre)}${activo && b.id === activo.id ? ' · activo' : ' · historial'}</button>`).join('')}</div>` : ''}
+    ${esActivo ? '' : `<div class="tarjeta" style="padding:14px 18px"><p class="eyebrow">Historial</p><p style="margin:4px 0 0">Este bloque ya terminó. Tu miembro lo consulta en Entrenos, con lo que registró en cada sesión. Puedes corregir sesiones, pero ya no aparece como su plan actual.</p></div>`}
     <div class="semana-bar">
-      <div><p class="eyebrow">${esc(bloque.nombre)} · inicia ${fecha(bloque.fecha_inicio)}</p>${barraProgreso(actual, bloque.semanas)}</div>
+      <div><p class="eyebrow">${esc(bloque.nombre)} · inicia ${fecha(bloque.fecha_inicio)} · ${bloque.semanas} semana${bloque.semanas === 1 ? '' : 's'}</p>${esActivo ? barraProgreso(actual, bloque.semanas) : ''}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <select id="sem" aria-label="Semana" style="width:auto">${Array.from({ length: bloque.semanas }, (_, i) => i + 1).map(n => `<option value="${n}" ${n === semana ? 'selected' : ''}>Semana ${n}${n === actual ? ' (actual)' : ''}</option>`).join('')}</select>
+        ${vacia && semana > 1 ? `<button class="btn btn-sm btn-rojo" id="traer">Traer semana ${semana - 1}</button>` : ''}
         ${semana < bloque.semanas ? `<button class="btn btn-sm btn-linea" id="copiar">Copiar a semana ${semana + 1}</button>` : ''}
-        <button class="btn btn-sm btn-linea" id="nuevo-bloque">Nuevo bloque</button>
+        <button class="btn btn-sm btn-linea" id="mas-semana">+ Semana</button>
+        ${vacia && semana === bloque.semanas && bloque.semanas > 1 ? `<button class="btn btn-sm btn-linea" id="menos-semana">Quitar semana ${semana}</button>` : ''}
+        ${esActivo ? '<button class="btn btn-sm btn-linea" id="nuevo-bloque">Nuevo bloque</button>' : ''}
       </div>
     </div>
     <div class="dias">${DIAS.map((nombre, i) => {
@@ -771,22 +779,33 @@ async function panelPlan(p, m, semSel) {
           <span class="ses-t">${esc(s.titulo)}</span><span class="ses-s">${esc(s.tipo)} · ${s.items.length} ej.${s.registros?.[0]?.completada ? ' · ✓ RPE ' + (s.registros[0].rpe ?? '–') : ''}</span></button>`).join('')}
         <button class="agregar" data-dia="${dia}">+ Sesión</button></div>`;
     }).join('')}</div>`;
-  $('#sem').onchange = e => panelPlan(p, m, Number(e.target.value));
+  $('#sem').onchange = e => panelPlan(p, m, Number(e.target.value), bloque.id);
+  $$('[data-blq]', p).forEach(b => b.onclick = () => panelPlan(p, m, null, b.dataset.blq));
+  $('#mas-semana').onclick = async () => {
+    if (bloque.semanas >= 52) return aviso('Un bloque puede tener hasta 52 semanas.', 'error');
+    await db.actualizarBloque(bloque.id, { semanas: bloque.semanas + 1 });
+    aviso(`Semana ${bloque.semanas + 1} agregada`); panelPlan(p, m, bloque.semanas + 1, bloque.id);
+  };
+  const ms = $('#menos-semana');
+  if (ms) ms.onclick = async () => { await db.actualizarBloque(bloque.id, { semanas: bloque.semanas - 1 }); aviso(`Semana ${semana} quitada`); panelPlan(p, m, semana - 1, bloque.id); };
+  const tr = $('#traer');
+  if (tr) tr.onclick = async () => { await db.copiarSemana(bloque, semana - 1, semana); aviso(`Semana ${semana - 1} copiada a la ${semana}`); panelPlan(p, m, semana, bloque.id); };
   const cp = $('#copiar');
   if (cp) cp.onclick = async () => {
     const destino = await db.sesionesSemana(bloque.id, semana + 1);
     if (destino.length && !confirm(`La semana ${semana + 1} ya tiene ${destino.length} sesiones. ¿Agregar las de la semana ${semana} de todos modos?`)) return;
-    await db.copiarSemana(bloque, semana, semana + 1); aviso(`Semana ${semana} copiada a la ${semana + 1}`); panelPlan(p, m, semana + 1);
+    await db.copiarSemana(bloque, semana, semana + 1); aviso(`Semana ${semana} copiada a la ${semana + 1}`); panelPlan(p, m, semana + 1, bloque.id);
   };
-  $('#nuevo-bloque').onclick = () => dialogo(`<form class="form" id="f-nb"><div><p class="eyebrow">Siguiente fase</p><h2 class="h2">Nuevo bloque</h2></div>
-      <p class="suave" style="margin:0">El bloque actual queda archivado y el miembro verá el nuevo desde su fecha de inicio.</p>
+  const nb = $('#nuevo-bloque');
+  if (nb) nb.onclick = () => dialogo(`<form class="form" id="f-nb"><div><p class="eyebrow">Siguiente fase</p><h2 class="h2">Nuevo bloque</h2></div>
+      <p class="suave" style="margin:0">El bloque actual pasa al historial: tu miembro lo sigue viendo en Entrenos, con todo lo que registró. Si solo necesitas más tiempo en este bloque, usa + Semana.</p>
       <label>Nombre<input name="nombre" required value="Bloque ${Number((bloque.nombre.match(/\d+/) || [1])[0]) + 1}"></label>
       <div class="grid2"><label>Inicia<input type="date" name="fecha_inicio" required></label><label>Semanas<input type="number" name="semanas" value="4" min="1" max="24" required></label></div>
       <label>Nota (opcional)<textarea name="notas" rows="2"></textarea></label><button class="btn btn-rojo" type="submit">Crear bloque</button></form>`, d => {
     $('#f-nb', d).onsubmit = async e => { e.preventDefault(); const x = datosForm(e.target); await db.crearBloque({ miembro_id: m.id, nombre: x.nombre, fecha_inicio: x.fecha_inicio, semanas: Number(x.semanas), notas: x.notas || null }); d.close(); aviso('Nuevo bloque creado'); panelPlan(p, m); };
   });
-  $$('.agregar', p).forEach(b => b.onclick = () => editarSesion({ bloque_id: bloque.id, miembro_id: m.id, semana, dia: Number(b.dataset.dia), titulo: '', tipo: 'fuerza', notas: '', orden: 0, items: [] }, () => panelPlan(p, m, semana)));
-  $$('.ses', p).forEach(b => b.onclick = async () => editarSesion(await db.sesion(b.dataset.s), () => panelPlan(p, m, semana)));
+  $$('.agregar', p).forEach(b => b.onclick = () => editarSesion({ bloque_id: bloque.id, miembro_id: m.id, semana, dia: Number(b.dataset.dia), titulo: '', tipo: 'fuerza', notas: '', orden: 0, items: [] }, () => panelPlan(p, m, semana, bloque.id)));
+  $$('.ses', p).forEach(b => b.onclick = async () => editarSesion(await db.sesion(b.dataset.s), () => panelPlan(p, m, semana, bloque.id)));
 }
 
 function editarSesion(s, alCerrar) {

@@ -439,21 +439,49 @@ async function vistaMembresia(v) {
 
 /* -------------------------------------------------------------- Plan */
 let filtroTipo = 'todos';
+let bloqueVer = null;
 async function vistaPlan(v, sem) {
   if (!bloque) { v.innerHTML = `<div class="card">${vacio('Tu plan se está preparando', 'Lo verás aquí muy pronto.')}</div>`; return; }
-  const actual = semanaActual(bloque); const semana = Number(sem) || actual;
-  const sesiones = await db.sesionesSemana(bloque.id, semana);
+  const todos = (await db.bloques(yo.id).catch(() => [])).filter(b => b.id === bloque.id || b.fecha_inicio <= bloque.fecha_inicio);
+  const B = (bloqueVer && todos.find(b => b.id === bloqueVer)) || bloque;
+  const esActual = B.id === bloque.id;
+  const actual = esActual ? semanaActual(bloque) : null;
+  const semana = Math.min(Number(sem) || actual || 1, B.semanas);
+  const sesiones = await db.sesionesSemana(B.id, semana);
   const tipos = ['todos', ...new Set(sesiones.map(s => s.tipo))];
   if (!tipos.includes(filtroTipo)) filtroTipo = 'todos';
   const visibles = sesiones.filter(s => filtroTipo === 'todos' || s.tipo === filtroTipo);
+  let resumen = '';
+  if (!esActual) {
+    const semanas = await Promise.all(Array.from({ length: B.semanas }, (_, k) => db.sesionesSemana(B.id, k + 1)));
+    const lista = semanas.flat(), hechas = lista.filter(x => x.registros?.[0]?.completada);
+    const rpes = hechas.map(x => x.registros[0].rpe).filter(Boolean);
+    const fin = new Date(B.fecha_inicio + 'T12:00:00'); fin.setDate(fin.getDate() + B.semanas * 7 - 1);
+    const f = d => d.toLocaleDateString('es-GT', { day: 'numeric', month: 'short' });
+    resumen = `<div class="card historial-res">
+      <p class="card-t">${esc(B.nombre)} <small>${f(new Date(B.fecha_inicio + 'T12:00:00'))} – ${f(fin)}</small></p>
+      <div class="stats" style="margin:0">
+        <div class="stat"><small>Sesiones</small><b>${hechas.length}/${lista.length}</b></div>
+        <div class="stat"><small>Cumplimiento</small><b>${lista.length ? Math.round(hechas.length / lista.length * 100) : 0}%</b></div>
+        <div class="stat"><small>Esfuerzo prom.</small><b>${rpes.length ? (rpes.reduce((a, b) => a + b, 0) / rpes.length).toFixed(1) : '–'}</b></div>
+      </div>
+      ${B.notas ? `<p class="tenue" style="font-size:13px;margin:12px 0 0">Objetivo del bloque: ${esc(B.notas)}</p>` : ''}
+    </div>`;
+  }
   v.innerHTML = `
     <div class="top-bar"><h1>Entrenamientos</h1><span class="chip">${esc(yo.plan)}</span></div>
-    <div class="pildoras" role="group" aria-label="Semana">${Array.from({ length: bloque.semanas }, (_, i) => i + 1)
+    ${todos.length > 1 ? `<div class="pildoras" role="group" aria-label="Bloque">${todos.map(b => `<button type="button" data-b="${b.id}" aria-pressed="${b.id === B.id}">${b.id === bloque.id ? 'Bloque actual' : esc(b.nombre.split('·')[0].trim())}</button>`).join('')}</div>` : ''}
+    ${resumen}
+    <div class="pildoras" role="group" aria-label="Semana">${Array.from({ length: B.semanas }, (_, i) => i + 1)
       .map(n => `<button type="button" data-s="${n}" aria-pressed="${n === semana}">Semana ${n}${n === actual ? ' ·' : ''}</button>`).join('')}</div>
     ${tipos.length > 2 ? `<div class="pildoras" role="group" aria-label="Tipo">${tipos.map(t => `<button type="button" data-t="${t}" aria-pressed="${t === filtroTipo}">${t === 'todos' ? 'Todos' : TIPO_TXT[t] || t}</button>`).join('')}</div>` : ''}
-    ${bloque.notas && semana === actual ? notaVic(`Nota de Vic · ${esc(bloque.nombre)}`, bloque.notas) : ''}
+    ${esActual && B.notas && semana === actual ? notaVic(`Nota de Vic · ${esc(B.nombre)}`, B.notas) : ''}
     ${visibles.map(s => tarjetaEntreno(s)).join('') || `<div class="card">${vacio('Sin sesiones aquí')}</div>`}`;
   $$('[data-s]', v).forEach(b => b.onclick = () => { location.hash = '#/plan/' + b.dataset.s; });
+  $$('[data-b]', v).forEach(b => b.onclick = () => {
+    bloqueVer = b.dataset.b === bloque.id ? null : b.dataset.b;
+    if (location.hash === '#/plan') vistaPlan(v); else location.hash = '#/plan';
+  });
   $$('[data-t]', v).forEach(b => b.onclick = () => { filtroTipo = b.dataset.t; vistaPlan(v, semana); });
 }
 

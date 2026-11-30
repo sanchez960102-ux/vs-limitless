@@ -168,6 +168,7 @@ async function crearSupabase() {
     async invitar({ correo, nombre, plan, objetivo, aplicacion_id, tarifa = null, tarifa_etiqueta = null, primer_mes = null, oferta = null }) {
       return ok(await sb.from('invitaciones').insert({ correo: correo.trim().toLowerCase(), nombre, plan, objetivo, aplicacion_id, tarifa, tarifa_etiqueta, primer_mes, oferta }).select().single());
     },
+    async actualizarBloque(id, cambios) { return ok(await sb.from('bloques').update(cambios).eq('id', id).select().single()); },
     async bloques(miembroId) { return ok(await sb.from('bloques').select('*').eq('miembro_id', miembroId).order('fecha_inicio', { ascending: false })); },
     async crearBloque(datos) {
       if (datos.activo !== false) await sb.from('bloques').update({ activo: false }).eq('miembro_id', datos.miembro_id);
@@ -183,7 +184,7 @@ async function crearSupabase() {
     async copiarSemana(bloque, desde, hacia) {
       const origen = await api.sesionesSemana(bloque.id, desde);
       for (const s of origen) {
-        const nueva = ok(await sb.from('sesiones').insert({ bloque_id: bloque.id, miembro_id: bloque.miembro_id, semana: hacia, dia: s.dia, titulo: s.titulo, tipo: s.tipo, notas: s.notas, orden: s.orden }).select().single());
+        const nueva = ok(await sb.from('sesiones').insert({ bloque_id: bloque.id, miembro_id: bloque.miembro_id, semana: hacia, dia: s.dia, titulo: s.titulo, tipo: s.tipo, notas: s.notas, consejo: s.consejo ?? null, orden: s.orden }).select().single());
         if (s.items.length) ok(await sb.from('items').insert(s.items.map(({ id, sesion_id, ...i }) => ({ ...i, sesion_id: nueva.id }))));
       }
     },
@@ -265,7 +266,7 @@ function crearDemo() {
   const db = {
     perfiles: [coach, ana, luis,
       { id: 'sofia', correo: 'sofia@ejemplo.com', nombre: 'Sofía Ramírez', rol: 'miembro', plan: 'Base', estado: 'activo', numero: 12, tarifa: 300, primer_mes: 225, oferta: 'black_friday_25', pagado_hasta: null, objetivo: 'Bajar grasa y correr 5K', created_at: hace(2) }],
-    bloques: [{ id: 'b1', miembro_id: 'ana', nombre: 'Bloque 1 · Base aeróbica + fuerza', fecha_inicio: iso(iniBloque), semanas: 4, notas: 'Construir base sin lesionarse.', activo: true, created_at: hace(14) }],
+    bloques: [{ id: 'b0', miembro_id: 'ana', nombre: 'Bloque 0 · Adaptación', fecha_inicio: iso(new Date(iniBloque.getTime() - 21 * 86400000)), semanas: 3, notas: 'Aprender la técnica y crear el hábito.', activo: false, created_at: hace(35) }, { id: 'b1', miembro_id: 'ana', nombre: 'Bloque 1 · Base aeróbica + fuerza', fecha_inicio: iso(iniBloque), semanas: 4, notas: 'Construir base sin lesionarse.', activo: true, created_at: hace(14) }],
     sesiones: [], items: [], registros: [], checkins: [], videos: [], invitaciones: [],
     tests: [
       { id: 't-cooper', nombre: 'Test de Cooper (12 min)', categoria: 'carrera', unidad: 'm', mejor: 'mayor', distancia: null, calculo: 'cooper', protocolo: 'Calienta 10 min trotando suave. Corre la mayor distancia posible en 12 minutos. Anota los metros totales.', orden: 1 },
@@ -334,10 +335,18 @@ function crearDemo() {
     db.sesiones.push(s);
     p.items.forEach(([ejercicio, series, reps, carga, ritmo, descanso], o) => db.items.push({ id: uuid(), sesion_id: s.id, ejercicio, series, reps, carga, ritmo, descanso, nota: NOTAS_DEMO[ejercicio] || '', video_url: '', orden: o }));
   });
-  const conTest = db.sesiones.find(s => s.semana === 3 && s.dia === 4);
+  // Historial: bloque de adaptación ya terminado
+  for (let sem = 1; sem <= 3; sem++) [[2, 'Fuerza cuerpo completo', 'fuerza', [['Sentadilla goblet', '3', '10', '12 kg'], ['Remo con mancuerna', '3', '10', '10 kg'], ['Plancha', '3', '30 s', '']]],
+    [5, 'Caminar y trotar', 'carrera', [['Trote / caminata', '6', '3 min / 2 min', '']]]].forEach(([dia, titulo, tipo, its], k) => {
+    const s = { id: uuid(), bloque_id: 'b0', miembro_id: 'ana', semana: sem, dia, titulo, tipo, notas: '', orden: k };
+    db.sesiones.push(s);
+    its.forEach(([ejercicio, series, reps, carga], o) => db.items.push({ id: uuid(), sesion_id: s.id, ejercicio, series, reps, carga, ritmo: '', descanso: '60 s', nota: '', video_url: '', orden: o }));
+    if (!(sem === 2 && dia === 5)) db.registros.push({ id: uuid(), sesion_id: s.id, miembro_id: 'ana', completada: true, rpe: 5 + sem, nota: '', resultados: {}, created_at: hace(35 - sem * 7) });
+  });
+  const conTest = db.sesiones.find(s => s.bloque_id === 'b1' && s.semana === 3 && s.dia === 4);
   if (conTest) [['t-flexiones', 'Flexiones máximas'], ['t-plancha', 'Plancha frontal máxima']].forEach(([tid, nombre], k) =>
     db.items.push({ id: uuid(), sesion_id: conTest.id, ejercicio: nombre, series: '1', reps: 'Máximo', carga: '', ritmo: '', descanso: '3 min', nota: 'Es test: dalo todo con buena técnica. Con esto ajusto tus cargas del próximo bloque.', video_url: '', orden: 10 + k, test_id: tid }));
-  db.sesiones.filter(s => s.semana < 3).forEach((s, k) => { if (k !== 3) db.registros.push({ id: uuid(), sesion_id: s.id, miembro_id: 'ana', completada: true, rpe: 6 + (k % 3), nota: '', resultados: {}, created_at: hace(14 - k * 2) }); });
+  db.sesiones.filter(s => s.bloque_id === 'b1' && s.semana < 3).forEach((s, k) => { if (k !== 3) db.registros.push({ id: uuid(), sesion_id: s.id, miembro_id: 'ana', completada: true, rpe: 6 + (k % 3), nota: '', resultados: {}, created_at: hace(14 - k * 2) }); });
   const s3 = db.sesiones.find(s => s.semana === 3 && s.dia === 1);
   if (s3) db.registros.push({ id: uuid(), sesion_id: s3.id, miembro_id: 'ana', completada: true, rpe: 7, nota: 'La sentadilla se sintió pesada.', resultados: {}, created_at: hace(1) });
   db.checkins.push({ id: uuid(), miembro_id: 'ana', peso: 64.2, sueno: 4, energia: 4, sesiones_cumplidas: 4, comentario: 'Buena semana, el fondo largo me costó.', respuesta: 'Excelente. Bajamos 5 min el fondo esta semana y mantenemos ritmo.', created_at: hace(8) });
@@ -403,7 +412,8 @@ function crearDemo() {
       db.perfiles.push({ id: uuid(), correo: d.correo, nombre: d.nombre, rol: 'miembro', plan: d.plan, estado: 'activo', objetivo: d.objetivo, tarifa: d.tarifa ?? null, tarifa_etiqueta: d.tarifa_etiqueta ?? null, primer_mes: d.primer_mes ?? null, oferta: d.oferta ?? null, created_at: new Date().toISOString() });
       return espera(inv);
     },
-    async bloques(mid) { return espera(db.bloques.filter(b => b.miembro_id === mid)); },
+    async actualizarBloque(id, cambios) { const b = db.bloques.find(x => x.id === id); Object.assign(b, cambios); return espera(b); },
+    async bloques(mid) { return espera(db.bloques.filter(b => b.miembro_id === mid).sort((a, b) => b.fecha_inicio.localeCompare(a.fecha_inicio))); },
     async crearBloque(d) {
       db.bloques.filter(b => b.miembro_id === d.miembro_id).forEach(b => b.activo = false);
       const b = { id: uuid(), activo: true, created_at: new Date().toISOString(), ...d }; db.bloques.push(b); return espera(b);

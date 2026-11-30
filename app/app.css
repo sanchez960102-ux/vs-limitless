@@ -443,3 +443,4 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 .cs-fila p{margin:0;font-size:14px;line-height:1.55;color:var(--tinta-suave)}
 .cs-extra{margin:0;font-size:13px;color:var(--tinta-tenue);font-style:italic}
 .cs-link{font-size:13px;color:var(--rojo-texto);text-decoration:none}
+.historial-res .stats{margin-top:4px}
