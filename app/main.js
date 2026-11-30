@@ -502,6 +502,7 @@ async function vistaSesion(v, id) {
         <li><b>Al final, marca qué tan dura fue</b> y toca el botón para guardar.</li>
       </ol></div>`}
     ${s.notas ? notaVic('Indicaciones para hoy', s.notas) : ''}
+    ${consejosSesion(s)}
     <p class="sec-t">Ejercicios <span class="avance" id="avance"></span></p>
     <form id="f-sesion" class="form" style="gap:12px">
       ${s.items.map((it, k) => `
@@ -604,6 +605,64 @@ async function vistaCheckin(v) {
       aviso('Check-in enviado. Vic te responde pronto.'); enrutar();
     } catch (err) { btn.disabled = false; aviso('No se pudo enviar. Intenta de nuevo.', 'error'); }
   };
+}
+
+// Minutos aproximados de una sesión de resistencia, a partir de lo que dice cada ejercicio
+function minutosSesion(s) {
+  return (s.items || []).reduce((a, it) => {
+    const m = String(it.reps || it.ritmo || '').match(/(\d+(?:[.,]\d+)?)\s*(min|h)\b/i);
+    if (!m) return a;
+    const v = parseFloat(m[1].replace(',', '.')) * (m[2].toLowerCase() === 'h' ? 60 : 1);
+    return a + v * (parseInt(it.series, 10) || 1);
+  }, 0);
+}
+
+// Consejos de antes, durante y después según el tipo y la duración de la sesión
+function consejosSesion(s) {
+  const min = Math.round(minutosSesion(s));
+  const larga = min >= 75;
+  const durTxt = min ? ` · ${min >= 60 ? Math.floor(min / 60) + ' h' + (min % 60 ? ' ' + (min % 60) + ' min' : '') : min + ' min'} aprox.` : '';
+  const comerDurante = s.tipo === 'bici'
+    ? 'Come cada 30 a 45 minutos: de 30 a 60 g de carbohidrato por hora con banano, gel, barra o bebida deportiva. En bici es más fácil comer, aprovéchalo.'
+    : 'Desde el minuto 30 a 45, de 30 a 60 g de carbohidrato por hora: gel, bebida deportiva, banano o dulces. Prueba hoy lo que usarás el día de tu carrera.';
+  const T = {
+    fuerza: { titulo: 'Para levantar bien',
+      antes: 'De 1 a 3 horas antes, carbohidrato con algo de proteína y poca grasa: avena con banano y yogur, o tortilla con huevo.',
+      durante: 'Agua a sorbos entre series. Si la sesión pasa de 90 minutos, una bebida con carbohidrato te ayuda a sostener la calidad.',
+      despues: 'En las 2 horas siguientes, tu palma de proteína con su porción de carbohidrato: pollo con arroz, huevos con tortilla, atún con papa.',
+      extra: 'La fuerza se construye descansando: duerme de 7 a 9 horas esta noche.' },
+    carrera: { titulo: larga ? 'Para tu carrera larga' : 'Para correr ligero',
+      antes: larga ? 'Cena con buen carbohidrato la noche anterior. De 2 a 3 horas antes, desayuno conocido, con carbohidrato y poca fibra: pan con crema de maní y banano.' : 'De 1 a 3 horas antes, carbohidrato fácil de digerir: pan con crema de maní o un banano. Si corres temprano, un banano 20 a 30 minutos antes basta.',
+      durante: larga ? comerDurante + ' Bebe de 500 a 750 ml por hora y agrega electrolitos si hace calor.' : 'No necesitas comer. Agua si hace calor o si pasas de 45 minutos.',
+      despues: larga ? 'Una porción extra de carbohidrato con tu proteína y repón líquidos con electrolitos.' : 'Tu comida normal con proteína y carbohidrato. Repón el agua que sudaste.',
+      extra: larga ? 'Nada nuevo el día de la carrera: lo que comas hoy es el ensayo.' : '' },
+    bici: { titulo: larga ? 'Para tu salida larga' : 'Para rodar',
+      antes: 'Desayuno con carbohidrato de 1 a 3 horas antes: avena, pan, tortilla o fruta. Sal con tus dos ánforas llenas.',
+      durante: larga ? comerDurante + ' Bebe de 500 a 750 ml por hora.' : 'Agua a sorbos cada 15 minutos. En menos de 75 minutos no necesitas comer.',
+      despues: 'Proteína con carbohidrato en las siguientes horas y repón líquidos.',
+      extra: '' },
+    movilidad: { titulo: 'Día ligero',
+      antes: 'No necesitas comer nada especial.',
+      durante: 'Agua a mano.',
+      despues: 'Tu comida normal. Asegura tu palma de proteína en cada comida.',
+      extra: 'Buen día para preparar comida de la semana: llega a tus sesiones duras con el plato resuelto.' },
+    mixta: { titulo: 'Para una sesión mixta',
+      antes: 'De 1 a 3 horas antes, carbohidrato con algo de proteína: avena con banano o tortilla con huevo.',
+      durante: larga ? comerDurante : 'Agua a sorbos entre bloques.',
+      despues: 'Proteína y carbohidrato para recuperar lo de fuerza y lo de resistencia.',
+      extra: '' }
+  }[s.tipo];
+  if (!T && !s.consejo) return '';
+  const fila = (k, t) => t ? `<div class="cs-fila"><span>${k}</span><p>${t}</p></div>` : '';
+  return `<details class="card consejos" open>
+    <summary><span class="ico rojo">${ICONOS.nutricion}</span><span><small>Consejos de la sesión${durTxt}</small><b>${T ? T.titulo : 'Consejo de Vic'}</b></span></summary>
+    <div class="cs-cuerpo">
+      ${s.consejo ? notaVic('Consejo de Vic para esta sesión', s.consejo) : ''}
+      ${T ? fila('Antes', T.antes) + fila('Durante', T.durante) + fila('Después', T.despues) : ''}
+      ${T?.extra ? `<p class="cs-extra">${T.extra}</p>` : ''}
+      <a class="cs-link" href="#/nutricion">Ver guía de nutrición →</a>
+    </div>
+  </details>`;
 }
 
 // Qué comer para la sesión que sigue: un consejo corto según el tipo, con liga a la guía completa

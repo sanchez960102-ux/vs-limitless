@@ -798,6 +798,8 @@ function editarSesion(s, alCerrar) {
       <div class="grid2"><label>Título<input name="titulo" required value="${esc(s.titulo)}" placeholder="Fuerza tren inferior"></label>
       <label>Tipo<select name="tipo">${TIPOS.map(t => `<option ${t === s.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
       <label>Indicaciones (opcional)<textarea name="notas" rows="2" placeholder="Calentamiento, enfoque del día…">${esc(s.notas || '')}</textarea></label>
+      <label>Consejo de nutrición y recuperación (opcional)<textarea name="consejo" rows="2" maxlength="800" placeholder="Ej. Hoy prueba el gel que vas a usar en tu 21K, al minuto 40.">${esc(s.consejo || '')}</textarea>
+        <small class="tenue" style="font-weight:400">El miembro ya ve consejos de antes, durante y después según el tipo y la duración. Esto se suma arriba, firmado por ti.</small></label>
       <button class="btn ${nueva ? 'btn-rojo' : 'btn-linea'}" type="submit">${nueva ? 'Crear y agregar ejercicios' : 'Guardar sesión'}</button>
     </form>
     ${nueva ? '' : `<div><p class="eyebrow">Ejercicios</p><div class="items-ed" id="items">${s.items.map(it => filaItem(it, reg?.resultados?.[it.id])).join('') || '<p class="tenue" style="padding:12px 0;margin:0">Sin ejercicios aún.</p>'}</div>
@@ -808,7 +810,7 @@ function editarSesion(s, alCerrar) {
     d.addEventListener('close', () => { if (cambio) alCerrar(); });
     $('#f-ses', d).onsubmit = async e => {
       e.preventDefault(); const x = datosForm(e.target);
-      const guardada = await db.guardarSesion({ ...s, ...x }); cambio = true;
+      const guardada = await db.guardarSesion({ ...s, ...x, consejo: (x.consejo || '').trim() || null }); cambio = true;
       if (nueva) { d.close(); alCerrar(); editarSesion(await db.sesion(guardada.id), alCerrar); } else aviso('Sesión guardada');
     };
     if (nueva) return;

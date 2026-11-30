@@ -429,3 +429,17 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 .comer-txt b{font-size:17px;font-weight:600}
 .comer-txt span{font-size:14px;line-height:1.5;color:var(--tinta-suave)}
 .comer-txt em{font-style:normal;font-size:13px;color:var(--rojo-texto);margin-top:4px}
+.consejos{padding:0;overflow:hidden}
+.consejos summary{display:flex;gap:14px;align-items:center;padding:16px;cursor:pointer;list-style:none}
+.consejos summary::-webkit-details-marker{display:none}
+.consejos summary>span:last-child{display:flex;flex-direction:column;gap:3px}
+.consejos summary small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-tenue)}
+.consejos summary b{font-size:17px;font-weight:600}
+.consejos summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--tinta-tenue);transition:transform .2s}
+.consejos[open] summary::after{transform:rotate(45deg)}
+.cs-cuerpo{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.cs-fila{display:grid;grid-template-columns:76px 1fr;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.cs-fila span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo-texto);padding-top:3px}
+.cs-fila p{margin:0;font-size:14px;line-height:1.55;color:var(--tinta-suave)}
+.cs-extra{margin:0;font-size:13px;color:var(--tinta-tenue);font-style:italic}
+.cs-link{font-size:13px;color:var(--rojo-texto);text-decoration:none}
