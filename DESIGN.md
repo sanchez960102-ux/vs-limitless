@@ -113,9 +113,11 @@ VS Limitless se ve como una revista deportiva cara, no como un gimnasio. El negr
 **Rasgos que no se negocian:**
 - Lienzo casi negro (`{colors.fondo}`), nunca negro puro. El blanco es un hueso cálido (`{colors.tinta}`), nunca blanco de pantalla.
 - Un solo rojo (`{colors.rojo}`). Se usa para acción urgente, promociones, el punto de la marca y alertas. Nunca de relleno.
-- Titulares en Anton, mayúsculas, grandes y apretados. El segundo renglón del hero se apaga en gris para que el primero pegue más.
-- Botones rectos con etiqueta en mayúsculas espaciadas en la landing. En la app, pastillas y vidrio líquido, porque ahí se toca con el pulgar.
-- Las secciones van numeradas (01, 02…) como capítulos de una revista.
+- Anton solo en los momentos grandes: la portada, "Entreno lo que te pido", la banda "El esfuerzo es tuyo" y los nombres y precios de los planes. Los títulos de sección van en Instrument Serif, en minúsculas normales.
+- Instrument Serif itálica es la voz de Vic: frases en primera persona y citas.
+- Botones rectos, etiqueta en minúsculas normales. En la app, pastillas y vidrio líquido, porque ahí se toca con el pulgar.
+- Sin numerar secciones. Solo se numera lo que de verdad es una secuencia (los 4 pasos del recorrido).
+- Etiquetas pequeñas en Inter normal, sin mayúsculas espaciadas. Nada de cadenas con "·".
 
 ## Color
 
@@ -128,10 +130,12 @@ VS Limitless se ve como una revista deportiva cara, no como un gimnasio. El negr
 
 ## Tipografía
 
-- **Display:** Anton, peso 400, siempre en mayúsculas, interlineado cerrado (0.94 a 1.05).
-- **Texto:** Inter. Párrafos a 17px y peso 400, que es lo que se lee bien sobre negro. El peso 300 queda solo para el lead y citas grandes, donde se siente aire.
-- **Cifras grandes:** Anton. Los números son protagonistas: precios, marcas, distancias, zonas.
-- Nunca texto de cuerpo en Anton. Nunca titulares en Inter.
+- **Display:** Anton, peso 400, en mayúsculas, interlineado cerrado (0.9 a 1). Máximo cuatro momentos por página.
+- **Títulos de sección:** Instrument Serif 400, de 40 a 72px, interlineado 1.02.
+- **Voz de Vic:** Instrument Serif itálica, de 22 a 34px.
+- **Texto:** Inter. Párrafos a 17px y peso 400. El peso 300 queda para el lead.
+- **Precios:** Anton. Marcas personales (1:50, 2:35) en Instrument Serif.
+- Nunca texto de cuerpo en Anton ni en serif.
 
 ## Ritmo y espacio
 
@@ -159,7 +163,7 @@ VS Limitless se ve como una revista deportiva cara, no como un gimnasio. El negr
 - **Botón primario:** hueso sobre negro. Al pasar el mouse se invierte. Al tocar, se encoge un poco (scale 0.97).
 - **Botón de línea:** borde gris de 1px. Es la segunda acción, nunca la primera.
 - **Tarjeta del plan recomendado:** invertida en hueso para que sea la única clara del bloque.
-- **Barra de promoción:** rojo completo, mayúsculas, cuenta regresiva. Solo existe mientras hay una promoción activa.
+- **Barra de promoción:** franja oscura con un punto rojo, texto normal y cuenta regresiva. Solo existe mientras hay una promoción activa. El aviso sobre los planes lleva un filo rojo a la izquierda, no fondo rojo.
 - **Formulario:** campos con solo línea inferior, sin cajas. Etiquetas claras arriba.
 - **Arma tu plan:** opciones rectas con borde de 1px; la elegida se invierte en hueso. El resultado vive en un panel fijo con el nombre del plan en Anton grande, el precio y por qué.
 - **Tarjeta de miembro (app):** proporción de tarjeta bancaria, negro con luz roja en la esquina, número en Anton, se inclina con el dedo. Los fundadores llevan sello dorado.
@@ -169,8 +173,8 @@ VS Limitless se ve como una revista deportiva cara, no como un gimnasio. El negr
 
 - Un solo llamado principal por pantalla.
 - Datos concretos en lugar de adjetivos: "Q225 tu primer mes", "5K–42K".
-- Mayúsculas espaciadas en etiquetas pequeñas y botones.
-- Mantener el número de sección en cada bloque nuevo.
+- Datos reales de Vic (marcas, distancias, formación) en lugar de frases de motivación.
+- Fotos propias gradadas con `rojo selectivo`: todo en B/N salvo el jersey rojo.
 
 ## No
 

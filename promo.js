@@ -56,8 +56,8 @@
     var hero = $('.hero');
     if (hero) {
       var kicker = $('.hero .eyebrow, .hero .kicker');
-      if (kicker) kicker.innerHTML = '<span class="punto"></span>' + esc(P.nombre) + ' · ' +
-        (esDesc ? '−' + P.descuento + '% en tu primer mes' + (total ? ' · primeros ' + total : '') : esc(barraTxt.replace(P.nombre + ' · ', '')));
+      if (kicker) kicker.innerHTML = '<span class="punto"></span>' +
+        (esDesc ? esc(P.nombre) + ': ' + '−' + P.descuento + '% en tu primer mes' + (total ? ', primeros ' + total : '') : esc(P.titulo || barraTxt));
       var cta = $('.hero-ctas .btn');
       if (cta) { cta.textContent = ctaTxt; if (waRegalo) { cta.href = waRegalo; cta.target = '_blank'; cta.rel = 'noopener'; } }
       if (esDesc) {
