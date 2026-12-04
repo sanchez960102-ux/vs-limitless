@@ -115,7 +115,8 @@ VS Limitless se ve como una revista deportiva cara, no como un gimnasio. El negr
 - Un solo rojo (`{colors.rojo}`). Se usa para acción urgente, promociones, el punto de la marca y alertas. Nunca de relleno.
 - Anton solo en los momentos grandes: la portada, "Entreno lo que te pido", la banda "El esfuerzo es tuyo" y los nombres y precios de los planes. Los títulos de sección van en Instrument Serif, en minúsculas normales.
 - Instrument Serif itálica es la voz de Vic: frases en primera persona y citas.
-- Botones rectos, etiqueta en minúsculas normales. En la app, pastillas y vidrio líquido, porque ahí se toca con el pulgar.
+- Ritmo tipo Apple: secciones oscuras alternadas con secciones claras en hueso (#F2EFEA, texto #141413) para "Con quién trabajo", "La app" y "Aplicar". Las tarjetas (calculadora, planes, Arma tu plan) son grafito #1C1C1E con esquinas de 28px y sin bordes.
+- Botones en pastilla y sin marco. Al pasar el mouse o con el teclado aparece un aro degradado rojo (#E10600 → #FF6A3D → hueso o tinta) que se mueve. Opciones y chips son pastillas con fondo suave, sin borde.
 - Sin numerar secciones. Solo se numera lo que de verdad es una secuencia (los 4 pasos del recorrido).
 - Etiquetas pequeñas en Inter normal, sin mayúsculas espaciadas. Nada de cadenas con "·".
 
@@ -179,7 +180,6 @@ VS Limitless se ve como una revista deportiva cara, no como un gimnasio. El negr
 ## No
 
 - No agregar un segundo color de marca.
-- No redondear los botones de la landing.
 - No usar sombras en tarjetas ni en texto.
 - No llenar de íconos. Si hace falta un ícono para entender algo, el texto está mal.
 - No usar emojis en la landing.
