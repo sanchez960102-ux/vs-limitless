@@ -206,6 +206,8 @@ figure{margin:0}
 .plan h3{font:400 44px/1 var(--display);text-transform:uppercase;margin:0 0 20px;letter-spacing:.005em}
 .precio{font:400 68px/1 var(--display);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .precio span{font:400 15px var(--texto);color:var(--tinta-tenue)}
+.precio-usd{margin:10px 0 0;font-size:13px;color:var(--tinta-tenue)}
+.plan-dest .precio-usd{color:#5C5A57}
 .precio-nota{margin:16px 0 0;font-size:14px;line-height:1.5;color:var(--tinta-tenue)}
 .plan ul{list-style:none;margin:36px 0 0;padding:28px 0 0;border-top:1px solid var(--linea);display:flex;flex-direction:column;gap:14px;flex:1}
 .plan li{padding-left:22px;position:relative;font-size:15px;color:var(--tinta-suave)}
