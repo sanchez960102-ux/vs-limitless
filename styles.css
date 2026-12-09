@@ -337,6 +337,8 @@ body.con-promo .top{top:38px}
 .precio .precio-cent{font-size:.42em;vertical-align:top;line-height:1.1;margin-left:2px}
 .promo-form{margin:0 0 16px;padding:16px 20px;border-radius:16px;background:var(--fondo-2);font-size:14px}
 .promo-campo{margin:0 0 16px}
+.promo-elegir{margin:0 0 16px}
+.promo-campo[hidden],.promo-form[hidden]{display:none}
 
 /* Barra fija en el celular */
 .barra-fija{display:none}

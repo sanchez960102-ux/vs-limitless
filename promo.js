@@ -32,7 +32,7 @@
   if (P.condicion) texto = (texto ? texto + ' ' : '') + P.condicion;
   var barraTxt = P.barra || (esDesc ? 'Tu primer mes desde ' + fmt(minimo) : P.nombre);
   var ctaTxt = P.cta || (esDesc ? 'Aprovechar −' + P.descuento + '%' : 'Aplicar al equipo');
-  var campo = P.campo || (P.tipo === 'regalo' ? '¿Para quién es el regalo? Su nombre y si son 1 o 3 meses' : '');
+  var campo = P.campo || (P.tipo === 'regalo' ? '¿Para quién es el regalo? Su nombre y por cuánto tiempo (Base: 1 o 3 meses; Limitless y Élite: 3 meses)' : '');
   var waRegalo = P.tipo === 'regalo' && cfg.whatsappPublico
     ? 'https://wa.me/' + String(cfg.whatsappPublico).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola Vic, quiero regalar entrenamiento (' + P.nombre + '). Es para: ') : '';
 
@@ -108,22 +108,38 @@
       });
     }
 
-    // 5. Formulario: código de la promoción, dato extra y aviso
+    // 5. Formulario: la persona elige si aplica solo al plan o por la promoción
     var form = document.getElementById('form');
     if (form && !form.querySelector('[name="oferta"]')) {
-      var h = document.createElement('input'); h.type = 'hidden'; h.name = 'oferta'; h.value = P.id; form.appendChild(h);
       var btnEnviar = form.querySelector('[type=submit]');
+      var elegir = document.createElement('fieldset'); elegir.className = 'promo-elegir';
+      elegir.innerHTML = '<legend>¿Cómo aplicas?</legend><div class="chips" role="radiogroup">' +
+        '<label class="chip"><input type="radio" name="oferta" value="' + esc(P.id) + '" checked><span>Por ' + esc(P.nombre) + '</span></label>' +
+        '<label class="chip"><input type="radio" name="oferta" value=""><span>Solo quiero el plan</span></label></div>';
+      if (btnEnviar) btnEnviar.parentNode.insertBefore(elegir, btnEnviar);
+      var lab = null, inp = null;
       if (campo && btnEnviar) {
-        var lab = document.createElement('label'); lab.className = 'promo-campo';
-        lab.innerHTML = esc(campo) + '<input name="detalle_oferta" maxlength="300"' + (P.id.indexOf('pareja') === 0 || P.tipo === 'regalo' ? ' required' : '') + '>';
+        lab = document.createElement('label'); lab.className = 'promo-campo';
+        lab.innerHTML = esc(campo) + '<input name="detalle_oferta" maxlength="300">';
         btnEnviar.parentNode.insertBefore(lab, btnEnviar);
+        inp = lab.querySelector('input');
       }
+      var obligatorio = P.id.indexOf('pareja') === 0 || P.tipo === 'regalo';
       var nota = document.createElement('p'); nota.className = 'promo-form';
       nota.innerHTML = '<b>' + esc(P.nombre) + ' aplicado:</b> ' + (esDesc
         ? '−' + P.descuento + '% en tu primer mes' + (total ? ' si quedas entre los primeros ' + total : '') + '. Desde el segundo mes pagas el precio normal de tu plan.'
-        : P.tipo === 'regalo' ? 'si es sorpresa, llena el formulario con tus datos y escribe arriba para quién es. Yo coordino el resto contigo.'
+        : P.tipo === 'regalo' ? 'respeta la permanencia de cada plan: Base se regala por 1 o 3 meses; Limitless y Élite, por 3 meses. Si es sorpresa, llena el formulario con tus datos y escribe arriba para quién es. Yo coordino el resto contigo.'
         : esc(texto));
       if (btnEnviar) btnEnviar.parentNode.insertBefore(nota, btnEnviar);
+      var conPromo = function () { var r = form.querySelector('input[name="oferta"]:checked'); return !!(r && r.value); };
+      var pintarPromo = function () {
+        var si = conPromo();
+        nota.hidden = !si;
+        if (lab) { lab.hidden = !si; if (obligatorio && si) inp.setAttribute('required', ''); else inp.removeAttribute('required'); if (!si) inp.value = ''; }
+        if (si && P.plan) { var rp = form.querySelector('input[name="plan"][value="' + P.plan + '"]'); if (rp) rp.checked = true; }
+      };
+      elegir.addEventListener('change', pintarPromo);
+      pintarPromo();
     }
 
     // 6. Reloj: actualiza cada segundo y apaga todo al terminar
