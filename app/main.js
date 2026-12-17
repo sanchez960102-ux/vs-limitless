@@ -584,7 +584,7 @@ async function vistaSesion(v, id) {
         const r = leerCaptura(t, e.target, 'r_' + it.id);
         if (r) { resultados[it.id] = r.texto; deTests.push({ miembro_id: yo.id, test_id: t.id, item_id: it.id, valor: r.valor, detalle: r.detalle }); }
       });
-    } catch (err) { return aviso(err.message, 'error'); }
+    } catch (err) { if (err.campo) { err.campo.scrollIntoView({ block: 'center', behavior: 'smooth' }); err.campo.focus({ preventScroll: true }); } return aviso(err.message, 'error'); }
     const btn = e.target.querySelector('[type=submit]'); btn.disabled = true;
     try {
       await db.guardarRegistro(s, { completada: true, rpe: d.rpe ? Number(d.rpe) : null, nota: d.nota || null, resultados });
