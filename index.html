@@ -5,23 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VS Limitless | Coaching de fuerza y resistencia con Vic Sánchez</title>
 <meta name="description" content="Coaching en línea desde Guatemala: plan personalizado de fuerza y running, app propia y ajustes con tus datos. 10 lugares con precio fundador.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vs-limitless.vercel.app/">
 <meta property="og:title" content="VS Limitless · Equipo Limitless">
 <meta property="og:description" content="Fuerza y resistencia en la misma semana. Coaching en línea con Vic Sánchez.">
-<meta property="og:image" content="img/portada-carrera.jpg">
-<meta name="theme-color" content="#0B0B0B">
+<meta property="og:image" content="https://vs-limitless.vercel.app/img/v3/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D9DCDD">
 <link rel="icon" href="img/vs-limitless-perfil.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="top">
-  <a href="#inicio" class="top-logo" aria-label="VS Limitless, inicio"><img src="img/vs-limitless-horizontal-claro.svg" alt="VS Limitless" width="214" height="64"></a>
+  <a href="#inicio" class="top-logo" aria-label="VS Limitless, inicio"><img src="img/vs-limitless-horizontal-oscuro.svg" alt="VS Limitless" width="217" height="64"></a>
   <nav class="top-nav" aria-label="Secciones">
+    <a href="#semana">Tu semana</a>
     <a href="#recorrido">Cómo trabajo</a>
-    <a href="#la-app" class="top-app">La app</a>
+    <a href="#la-app">La app</a>
     <a href="#planes">Planes</a>
     <a href="#aplicar" class="top-cta">Aplicar</a>
   </nav>
@@ -30,83 +34,83 @@
 <main id="inicio">
 
 <section class="hero">
-  <figure class="hero-foto">
-    <img class="hero-img" src="img/portada-carrera.jpg" alt="Vic corriendo con el dorsal 129 en el Duatlón Michatoya Pacífico" width="1062" height="1440" fetchpriority="high">
-    <figcaption class="credito">Foto: RunGuate</figcaption>
+  <h1 class="hero-t"><span class="t-fuerza">Fuerza</span> <span class="t-resis">y resistencia</span> <span class="t-semana">en la misma semana.</span></h1>
+  <figure class="hero-vic">
+    <picture>
+      <source media="(max-width:700px)" srcset="img/v3/vic-corte-m.webp">
+      <img src="img/v3/vic-corte.webp" alt="Vic corriendo con el dorsal 129 en el Duatlón Michatoya Pacífico" width="360" height="970" fetchpriority="high">
+    </picture>
   </figure>
   <div class="hero-in">
     <p class="kicker">Coaching en línea desde Guatemala</p>
-    <h1 class="h-xl">Fuerza y resistencia <span class="nb">en la misma</span> semana.</h1>
     <p class="hero-voz">Soy Vic Sánchez. Te armo el plan, lo sigues en mi app y lo ajusto con tus datos.</p>
     <div class="hero-ctas"><a href="#aplicar" class="btn">Aplicar al equipo</a><a href="/app/?demo" class="link">Ver la app por dentro</a></div>
   </div>
+  <span class="credito">Foto: RunGuate</span>
 </section>
 
-<section class="intro wrap" id="para-quien">
-  <figure class="intro-foto">
-    <img src="img/vic-podio.jpg" alt="Vic en el podio del Duatlón Michatoya Pacífico" width="1100" height="1109" loading="lazy">
-    <figcaption>Duatlón Michatoya Pacífico</figcaption>
-  </figure>
-  <div class="intro-txt">
-    <p class="voz">Hago deporte desde los cuatro años. Hoy corro, pedaleo y levanto, y programo lo mismo que hago: fuerza para que el cuerpo aguante y resistencia para llegar lejos.</p>
-    <dl class="ficha">
-      <div><dt>Formación</dt><dd>Licenciatura en Acondicionamiento Físico y Recreación</dd></div>
-      <div><dt>Nutrición</dt><dd>Diplomado en Nutrición</dd></div>
-      <div><dt>Certificaciones</dt><dd>Entrenamiento personal, funcional y de fuerza, y deportes de resistencia</dd></div>
-      <div><dt>Poblaciones especiales</dt><dd>Adultos mayores y embarazadas</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="claro"><div class="wrap seccion quien">
-  <h2 class="h-l">Con quién trabajo</h2>
-  <div class="quien-lista">
-    <article><h3>Nunca has entrenado con un plan</h3><p>Empiezas con técnica y cargas que puedes manejar. Nada de copiar rutinas de redes.</p></article>
-    <article><h3>Quieres cambiar tu físico</h3><p>Ganar músculo, bajar grasa o las dos. Lo medimos con InBody y con tus cargas, no con el espejo.</p></article>
-    <article><h3>Corres o quieres correr</h3><p>Del primer 5K a un maratón, con fuerza para que las rodillas aguanten el volumen.</p></article>
-    <article><h3>Tienes una prueba con fecha</h3><p>Duatlón, carrera, prueba física o temporada. Armamos el plan hacia atrás desde ese día.</p></article>
-  </div>
-</div></section>
-
-<section class="recorrido" id="recorrido" aria-label="Cómo trabajo">
-  <div class="rec-escena">
-    <figure class="rec-cuadro activo" data-i="0"><img src="img/rec-1-evaluacion.jpg" alt="Vic corriendo solo en un camino abierto" width="1800" height="1002"></figure>
-    <figure class="rec-cuadro" data-i="1"><img src="img/rec-2-plan.jpg" alt="Vic en bici con un volcán al fondo" width="1780" height="1000" loading="lazy"></figure>
-    <figure class="rec-cuadro" data-i="2"><img src="img/vic-bici-barrido.jpg" alt="Vic en posición aerodinámica a toda velocidad" width="2000" height="1055" loading="lazy"></figure>
-    <figure class="rec-cuadro" data-i="3"><img src="img/rec-4-meta.jpg" alt="Vic sonriendo en el tramo final de carrera" width="1600" height="900" loading="lazy"></figure>
-    <div class="rec-txt wrap">
-      <h2 class="h-xl">Entreno lo que te pido.</h2>
-      <ol class="rec-pasos">
-        <li class="activo"><span>1</span><b>Te evalúo</b><p>Historial de lesiones, tests de fuerza y un test de carrera para sacar tus zonas antes del primer entreno.</p></li>
-        <li><span>2</span><b>Recibes tu plan</b><p>En la app, semana por semana: series, cargas, ritmos y el video de cada ejercicio.</p></li>
-        <li><span>3</span><b>Ajusto</b><p>Leo tus check-ins y tus cargas, y muevo el plan antes de que te estanques.</p></li>
-        <li><span>4</span><b>Llegas</b><p>A la meta que pusimos el primer día, con números que lo prueban.</p></li>
-      </ol>
+<section class="semana blanco" id="semana">
+  <div class="wrap seccion">
+    <div class="cabeza">
+      <h2 class="h-l">Elige tu meta y mira la semana.</h2>
+      <p class="lead">Es un ejemplo. La tuya sale de tu evaluación, de los días que puedes entrenar y del equipo que tienes.</p>
     </div>
-    <div class="rec-barra" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <span class="credito">Foto: RunGuate</span>
+    <div class="sem-metas" role="group" aria-label="Tu meta">
+      <button type="button" class="sem-meta" data-meta="cero" aria-pressed="false">Nunca he entrenado con un plan</button>
+      <button type="button" class="sem-meta" data-meta="fisico" aria-pressed="false">Quiero cambiar mi físico</button>
+      <button type="button" class="sem-meta" data-meta="correr" aria-pressed="true">Corro o quiero correr</button>
+      <button type="button" class="sem-meta" data-meta="fecha" aria-pressed="false">Tengo una prueba con fecha</button>
+    </div>
+    <div class="sem-dias" id="sem-dias" role="group" aria-label="Días de la semana"></div>
+    <div class="sem-pie">
+      <div class="sem-dia" id="sem-dia" aria-live="polite"></div>
+      <div class="sem-res">
+        <p class="sem-total" id="sem-total"></p>
+        <p id="sem-porque">Del primer 5K a un maratón, con fuerza para que las rodillas aguanten el volumen.</p>
+        <a href="#aplicar" class="btn" id="sem-cta">Quiero mi semana</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="claro" id="la-app"><div class="wrap seccion">
-  <div class="cabeza">
+<section class="recorrido oscuro" id="recorrido">
+  <div class="wrap rec-cab"><h2 class="h-xl">Entreno lo que te pido.</h2></div>
+  <ol class="pasos">
+    <li class="paso activo"><img src="img/v3/rec-1-evaluacion.webp" alt="Vic corriendo solo en un camino abierto" width="1152" height="1002" loading="lazy" style="object-position:46% 60%">
+      <button type="button" aria-expanded="true"><span class="paso-n">1</span>Te evalúo</button><p>Historial de lesiones, tests de fuerza y un test de carrera para sacar tus zonas antes del primer entreno.</p></li>
+    <li class="paso"><img src="img/v3/fuerza.webp" alt="Vic mostrando los brazos frente a una pared clara" width="900" height="1200" loading="lazy" style="object-position:50% 12%">
+      <button type="button" aria-expanded="false"><span class="paso-n">2</span>Recibes tu plan</button><p>En la app, semana por semana: series, cargas, ritmos y el video de cada ejercicio.</p></li>
+    <li class="paso"><img src="img/v3/vic-bici-barrido.webp" alt="Vic en posición aerodinámica a toda velocidad" width="1213" height="1055" loading="lazy" style="object-position:32% 50%">
+      <button type="button" aria-expanded="false"><span class="paso-n">3</span>Ajusto</button><p>Leo tus check-ins y tus cargas, y muevo el plan antes de que te estanques.</p></li>
+    <li class="paso"><img src="img/v3/rec-4-meta.webp" alt="Vic sonriendo en el tramo final de carrera" width="1035" height="900" loading="lazy" style="object-position:47% 50%">
+      <button type="button" aria-expanded="false"><span class="paso-n">4</span>Llegas</button><p>A la meta que pusimos el primer día, con números que lo prueban.</p></li>
+  </ol>
+  <p class="wrap rec-credito">Fotos de carrera: RunGuate</p>
+</section>
+
+<section class="app-sec" id="la-app"><div class="wrap seccion app-in">
+  <div class="app-txt">
     <h2 class="h-l">Abres la app y sabes qué toca hoy.</h2>
     <p class="lead">Es mía y la uso con cada atleta. Se instala desde el navegador del celular, sin bajar nada de una tienda.</p>
+    <div class="app-tabs" role="group" aria-label="Pantallas de la app">
+      <button type="button" aria-pressed="true" data-p="0"><b>Tu semana</b><span>La sesión del día, tu avance y mis notas en cada ejercicio.</span></button>
+      <button type="button" aria-pressed="false" data-p="1"><b>Cargas</b><span>Anotas el peso de cada serie. Si completaste todo, te sugiere subir.</span></button>
+      <button type="button" aria-pressed="false" data-p="2"><b>Zonas personales</b><span>Pulsaciones y ritmos sacados de tus tests. Tu Z2 no es la de tu amigo.</span></button>
+      <button type="button" aria-pressed="false" data-p="3"><b>Mapa corporal</b><span>Cada InBody se vuelve un mapa de qué ganó músculo y qué perdió grasa.</span></button>
+    </div>
+    <a href="/app/?demo" class="btn">Ver la app por dentro</a>
   </div>
-  <div class="tels">
-    <figure><div class="tel"><img src="img/app-pantallas/hoy.jpg" alt="Pantalla de inicio con el avance de la semana y la sesión del día" width="540" height="1169" loading="lazy"></div>
-      <figcaption><b>Tu semana</b>La sesión del día, tu avance y mis notas en cada ejercicio.</figcaption></figure>
-    <figure><div class="tel"><img src="img/app-pantallas/cargas.jpg" alt="Sesión de fuerza con registro de peso por serie y sugerencia de carga" width="540" height="1169" loading="lazy"></div>
-      <figcaption><b>Cargas</b>Anotas el peso de cada serie. Si completaste todo, te sugiere subir.</figcaption></figure>
-    <figure><div class="tel"><img src="img/app-pantallas/zonas.jpg" alt="Rodaje con la zona 2 personal en pulsaciones y ritmo" width="540" height="1169" loading="lazy"></div>
-      <figcaption><b>Zonas personales</b>Pulsaciones y ritmos sacados de tus tests. Tu Z2 no es la de tu amigo.</figcaption></figure>
-    <figure><div class="tel"><img src="img/app-pantallas/mapa.jpg" alt="Mapa corporal con segmentos coloreados según la medición InBody" width="540" height="1169" loading="lazy"></div>
-      <figcaption><b>Mapa corporal</b>Cada InBody se vuelve un mapa de qué ganó músculo y qué perdió grasa.</figcaption></figure>
+  <div class="tel-escena">
+    <div class="tel">
+      <img class="activa" src="img/v3/app-hoy.webp" alt="Pantalla de inicio con el avance de la semana y la sesión del día" width="540" height="1168" loading="lazy">
+      <img src="img/v3/app-cargas.webp" alt="Sesión de fuerza con registro de peso por serie y sugerencia de carga" width="540" height="1168" loading="lazy">
+      <img src="img/v3/app-zonas.webp" alt="Rodaje con la zona 2 personal en pulsaciones y ritmo" width="540" height="1168" loading="lazy">
+      <img src="img/v3/app-mapa.webp" alt="Mapa corporal con segmentos coloreados según la medición InBody" width="540" height="1168" loading="lazy">
+    </div>
   </div>
-  <p class="cta-linea"><a href="/app/?demo" class="btn">Ver la app por dentro</a></p>
 </div></section>
 
-<section class="zona-calc" id="zonas">
+<section class="zona-calc blanco" id="zonas">
 <div class="wrap seccion">
   <div class="cabeza">
     <h2 class="h-l">Calcula tus zonas de carrera.</h2>
@@ -131,38 +135,37 @@
 </div>
 </section>
 
-<section class="sobre" id="sobre-vic">
-  <div class="sobre-img"><img src="img/vic-lago.jpg" alt="Vic con su bici frente a un lago" width="1000" height="1333" loading="lazy"></div>
+<section class="sobre oscuro" id="sobre-vic">
+  <div class="sobre-img"><img src="img/v3/vic-lago.webp" alt="Vic con su bici frente a un lago" width="900" height="1200" loading="lazy"></div>
   <div class="sobre-txt">
     <h2 class="h-l">Vic Sánchez</h2>
-    <blockquote class="cita">Mi trabajo no es mandarte una rutina. Es leer tus datos cada semana y ajustar antes de que te estanques.</blockquote>
-    <p>Crecí entre taekwondo, atletismo y natación. Hoy entreno fuerza y compito en carrera y duatlón, así que sé lo que cuesta sostener las dos cosas con trabajo y una agenda real.</p>
-    <p>Trabajo con principiantes, personas que quieren cambiar su físico y corredores que preparan su próxima carrera.</p>
-    <p class="cta-linea"><a href="#aplicar" class="btn">Quiero entrenar contigo</a></p>
+    <p class="cita">Mi trabajo no es mandarte una rutina. Es leer tus datos cada semana y ajustar antes de que te estanques.</p>
+    <p>Hago deporte desde los cuatro años. Crecí entre taekwondo, atletismo y natación. Hoy entreno fuerza y compito en carrera y duatlón, así que sé lo que cuesta sostener las dos cosas con trabajo y una agenda real.</p>
+    <div class="sobre-cv">
+      <figure><img src="img/v3/vic-podio.webp" alt="Vic en el podio del Duatlón Michatoya Pacífico" width="800" height="807" loading="lazy"><figcaption>Duatlón Michatoya Pacífico</figcaption></figure>
+      <dl class="ficha">
+        <div><dt>Formación</dt><dd>Licenciatura en Acondicionamiento Físico y Recreación</dd></div>
+        <div><dt>Nutrición</dt><dd>Diplomado en Nutrición</dd></div>
+        <div><dt>Certificaciones</dt><dd>Entrenamiento personal, funcional y de fuerza, y deportes de resistencia</dd></div>
+        <div><dt>Poblaciones especiales</dt><dd>Adultos mayores y embarazadas</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
-<section class="banda banda-agua" aria-label="El esfuerzo y el plan">
-  <img src="img/vic-agua.jpg" alt="Vic echándose agua en la cabeza a mitad de carrera" width="2000" height="1113" loading="lazy">
-  <div class="banda-txt wrap">
-    <p class="h-xl">El esfuerzo es tuyo. <span>El plan es mío.</span></p>
-  </div>
+<section class="banda" aria-label="El esfuerzo y el plan">
+  <picture>
+    <source media="(max-width:700px)" srcset="img/v3/vic-agua-m.webp">
+    <img src="img/v3/vic-agua.webp" alt="Vic echándose agua en la cabeza a mitad de carrera" width="1800" height="1002" loading="lazy">
+  </picture>
+  <p class="h-xl">El esfuerzo es tuyo. <span>El plan es mío.</span></p>
   <span class="credito">Foto: RunGuate</span>
 </section>
 
-<section class="seccion-planes" id="planes-fondo-wrap"><div class="planes-fondo" aria-hidden="true">
-  <img data-plan="Base" src="img/app/fuerza.jpg" alt="" loading="lazy">
-  <img data-plan="Limitless" src="img/vic-carrera.jpg" alt="" loading="lazy">
-  <img data-plan="Élite" src="img/rec-2-plan.jpg" alt="" loading="lazy">
-</div>
-<section class="wrap seccion" id="planes">
+<section class="seccion-planes blanco"><div class="wrap seccion" id="planes">
   <div class="cabeza">
     <h2 class="h-l">Planes de acompañamiento</h2>
     <p class="lead">Los tres incluyen plan personalizado y la app. Cambia cuánto seguimiento te doy. Limitless tiene precio fundador para los primeros 10 miembros y se mantiene mientras sigas activo.</p>
-  </div>
-  <div class="arma" aria-label="Arma tu plan">
-    <p class="arma-t">¿No sabes cuál? Responde tres preguntas.</p>
-    <div id="arma-plan" class="arma-in"></div>
   </div>
   <div class="planes">
 
@@ -183,7 +186,7 @@
     </article>
 
     <article class="plan plan-dest">
-      <p class="plan-tag"><span class="punto"></span>Recomendado</p>
+      <p class="plan-tag">Recomendado</p>
       <h3>Limitless</h3>
       <div class="precio">Q450<span>/ mes</span></div>
       <p class="precio-usd">Aprox. $59 USD al mes</p>
@@ -197,7 +200,7 @@
       </ul>
       <p class="trimestral"><b>o Q1,250 por 3 meses</b><span>Q417 al mes, ahorras Q100</span></p>
       <p class="plan-nota">Compromiso mínimo de 3 meses</p>
-      <a href="#aplicar" class="btn btn-osc" data-plan="Limitless">Aplicar a Limitless</a>
+      <a href="#aplicar" class="btn" data-plan="Limitless">Aplicar a Limitless</a>
     </article>
 
     <article class="plan">
@@ -219,15 +222,18 @@
     </article>
 
   </div>
-</section>
-</section>
+  <div class="arma" aria-label="Arma tu plan">
+    <p class="arma-t">¿No sabes cuál? Responde tres preguntas.</p>
+    <div id="arma-plan" class="arma-in"></div>
+  </div>
+</div></section>
 
-<section class="claro" id="aplicar"><div class="wrap seccion form-wrap">
+<section class="aplicar" id="aplicar"><div class="wrap seccion form-wrap">
   <div class="cabeza">
     <h2 class="h-l">Aplica al Equipo Limitless.</h2>
     <p class="lead">Leo cada aplicación yo. Si veo que te puedo ayudar, te escribo en menos de 48 horas para una llamada de 15 minutos, y tu plan llega 48 horas después de confirmar.</p>
   </div>
-
+  <div class="form-col">
   <form id="form" novalidate>
     <fieldset>
       <legend>Tus datos</legend>
@@ -310,9 +316,10 @@
     <h3 class="h-l">Recibí tu aplicación.</h3>
     <p>La leo yo. Si veo que puedo ayudarte, te escribo en menos de 48 horas para agendar 15 minutos.</p>
   </div>
+  </div>
 </div></section>
 
-<section class="preguntas" id="preguntas">
+<section class="preguntas blanco" id="preguntas">
   <div class="wrap seccion faq">
     <h2 class="h-l">Antes de aplicar</h2>
     <div>
@@ -332,7 +339,7 @@
 
 <footer class="pie">
   <div class="wrap pie-in">
-    <img src="img/vs-limitless-horizontal-claro.svg" alt="VS Limitless" width="214" height="64">
+    <img src="img/vs-limitless-horizontal-claro.svg" alt="VS Limitless" width="217" height="64">
     <nav class="pie-nav" aria-label="Enlaces">
       <a href="https://instagram.com/vs_limitless" target="_blank" rel="noopener">Instagram</a>
       <a href="/app/">Acceso miembros</a>
@@ -349,6 +356,7 @@
 <script src="app.js"></script>
 <script src="promo.js"></script>
 <script src="configurador.js"></script>
+<script src="semana.js"></script>
 <script src="efectos.js"></script>
 <script type="module" src="calculadora.js"></script>
 </body>

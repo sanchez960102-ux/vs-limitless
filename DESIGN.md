@@ -106,6 +106,14 @@ components:
     textColor: "{colors.tinta}"
 ---
 
+> **Landing, versión enero 2027.** Lo de abajo sigue vigente para la app y las piezas gráficas. En la landing manda esto:
+> - **Idea:** fuerza es letra pesada y comprimida; resistencia es letra ancha y larga. Las dos salen de una sola familia, Archivo variable (`fonts/`), con el eje de ancho entre 62 y 125.
+> - **Color:** gris del cielo de las fotos de carrera `#D9DCDD`, blanco, asfalto `#16181A` y rojo `#E10600`. El rojo marca resistencia, el plan recomendado y nada más.
+> - **Fotos:** blanco y negro con el jersey en rojo. En la portada, Vic va recortado delante del título.
+> - **Pieza principal:** la semana de ejemplo (`semana.js`). La altura de cada barra son los minutos de la sesión.
+> - **Movimiento:** solo se estira "resistencia" al cargar; lo demás responde a un toque.
+
+
 ## Personalidad
 
 VS Limitless se ve como una revista deportiva cara, no como un gimnasio. El negro no es vacío, es el escenario. Lo que tiene que brillar es el atleta, los datos y la acción, nunca la decoración.
