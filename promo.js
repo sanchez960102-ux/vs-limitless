@@ -45,7 +45,7 @@
 
     // 1. Franja superior con cuenta regresiva
     var barra = document.createElement('a');
-    barra.className = 'promo-barra'; barra.href = waRegalo || '#planes';
+    barra.className = 'promo-barra'; barra.href = waRegalo || ($('.planes') ? '#planes' : '/#planes');
     if (waRegalo) { barra.target = '_blank'; barra.rel = 'noopener'; }
     barra.innerHTML = '<span class="pb-fuerte">' + esc(P.nombre) + '</span>' + sep + '<span>' + esc(barraTxt) + '</span>' +
       (txtLugares ? sep + '<span class="pb-lugares">' + txtLugares + '</span>' : '') +
@@ -138,6 +138,13 @@
         if (lab) { lab.hidden = !si; if (obligatorio && si) inp.setAttribute('required', ''); else inp.removeAttribute('required'); if (!si) inp.value = ''; }
         if (si && P.plan) { var rp = form.querySelector('input[name="plan"][value="' + P.plan + '"]'); if (rp) rp.checked = true; }
       };
+      // La promoción de un solo plan se suelta si la persona pide otro
+      var soltar = function () { var s = elegir.querySelector('input[value=""]'); if (s) { s.checked = true; pintarPromo(); } };
+      var pedido = new URLSearchParams(location.search).get('plan');
+      if (P.plan && pedido && precios[pedido] && pedido !== P.plan) soltar();
+      form.addEventListener('change', function (e) {
+        if (e.target.name === 'plan' && P.plan && precios[e.target.value] && e.target.value !== P.plan) soltar();
+      });
       elegir.addEventListener('change', pintarPromo);
       pintarPromo();
     }

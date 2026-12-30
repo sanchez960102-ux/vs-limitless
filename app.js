@@ -1,3 +1,6 @@
+// Las ligas viejas a /#aplicar (anuncios, bio, app) llevan a la página de la solicitud
+if (location.hash === '#aplicar' && !document.getElementById('form')) location.replace('/aplicar/' + location.search);
+
 (function () {
   var cfg = window.VSL_CONFIG || {};
   var form = document.getElementById('form');
@@ -5,12 +8,25 @@
   var btn = document.getElementById('enviar');
   var rango = document.getElementById('rango');
   var rangoV = document.getElementById('rango-v');
-  document.getElementById('anio').textContent = new Date().getFullYear();
+  var anio = document.getElementById('anio');
+  if (anio) anio.textContent = new Date().getFullYear();
 
   var top = document.querySelector('.top');
   function barra() { top.classList.toggle('solida', window.scrollY > 40); }
   window.addEventListener('scroll', barra, { passive: true });
   barra();
+
+  // Lista de espera en los botones de los planes (página principal)
+  (cfg.listaEspera || []).forEach(function (plan) {
+    document.querySelectorAll('[data-plan="' + plan + '"]').forEach(function (b) {
+      b.textContent = 'Unirme a la lista de espera';
+      var tag = b.closest('.plan').querySelector('.plan-tag');
+      if (tag) tag.innerHTML = '<span class="punto"></span>Sin lugares · lista de espera';
+    });
+  });
+
+  // De aquí en adelante, solo la página /aplicar
+  if (!form) return;
 
   rango.addEventListener('input', function () { rangoV.textContent = rango.value; });
 
@@ -32,20 +48,8 @@
   });
 
   (cfg.listaEspera || []).forEach(function (plan) {
-    document.querySelectorAll('[data-plan="' + plan + '"]').forEach(function (b) {
-      b.textContent = 'Unirme a la lista de espera';
-      var tag = b.closest('.plan').querySelector('.plan-tag');
-      if (tag) tag.innerHTML = '<span class="punto"></span>Sin lugares · lista de espera';
-    });
     var r = form.querySelector('input[name="plan"][value="' + plan + '"]');
     if (r) r.nextElementSibling.textContent += ' · lista de espera';
-  });
-
-  document.querySelectorAll('[data-plan]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var r = form.querySelector('input[name="plan"][value="' + a.dataset.plan + '"]');
-      if (r) r.checked = true;
-    });
   });
 
   function nombreOferta(id) { var p = (cfg.promos || []).filter(function (x) { return x.id === id; })[0]; return p ? p.nombre : id; }
@@ -124,7 +128,7 @@
     e.preventDefault();
     msg.textContent = '';
     if (!validar()) {
-      msg.textContent = 'Revisa los campos marcados. Cada respuesta sobre tu compromiso necesita al menos 20 caracteres, más o menos una oración.';
+      msg.textContent = form.querySelector('.err') && form.querySelector('.err').name === 'acepta' ? 'Marca la casilla del compromiso para enviar tu aplicación.' : 'Revisa los campos marcados. Cada respuesta sobre tu compromiso necesita al menos 20 caracteres, más o menos una oración.';
       return;
     }
     var d = datos();
@@ -134,6 +138,8 @@
       var algunoOk = res.some(function (r) { return r.status === 'fulfilled'; });
       if (!algunoOk) throw new Error('sin envío');
       form.hidden = true;
+      var cab = document.getElementById('sol-cab');
+      if (cab) cab.hidden = true;
       var g = document.getElementById('gracias');
       g.hidden = false;
       g.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -145,12 +151,21 @@
   });
 })();
 
-// Barra fija de Aplicar en el celular: aparece al pasar la portada y se esconde sobre el formulario
+// Barra fija de Aplicar en el celular: aparece al pasar la portada y se esconde sobre el cierre
 (function () {
-  var barra = document.getElementById('barra-fija'), hero = document.querySelector('.hero'), form = document.getElementById('aplicar');
+  var barra = document.getElementById('barra-fija'), hero = document.querySelector('.hero'), form = document.getElementById('cierre');
   if (!barra || !hero || !('IntersectionObserver' in window)) return;
   var heroVisible = true, formVisible = false;
   function pintar() { barra.hidden = heroVisible || formVisible; }
   new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; pintar(); }, { threshold: 0.05 }).observe(hero);
   if (form) new IntersectionObserver(function (e) { formVisible = e[0].isIntersecting; pintar(); }, { threshold: 0 }).observe(form);
 })();
+
+// Al pasar a /aplicar se conservan los datos de la campaña (utm, vip) que traía la liga
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="/aplicar/"]');
+  if (!a || !location.search) return;
+  var u = new URL(a.href);
+  new URLSearchParams(location.search).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+  a.href = u.pathname + u.search;
+}, true);

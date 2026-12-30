@@ -45,7 +45,7 @@ function pintarResultado() {
       <span class="z-id">${z.id}</span><div><b>${z.nombre}</b><small>${visible(z.id) ? USOS[z.id] : 'Desbloquea para verla'}</small></div>
       <span class="z-val">${visible(z.id) ? `${zr[z.id]}${zf ? `<br>${zf[z.id]}` : ''}` : '•:•• – •:•• /km'}</span></li>`).join('')}</ol>
     ${abierto ? `<div class="calc-fin"><p>Estas zonas son el punto de partida. En el Equipo Limitless se recalculan solas con cada test y aparecen en cada sesión de tu plan.</p>
-        <a href="#aplicar" class="btn">Aplicar al equipo</a></div>`
+        <a href="/aplicar/" class="btn">Aplicar al equipo</a></div>`
       : `<form class="calc-gate" id="f-gate" novalidate><p><b>Desbloquea tus 5 zonas</b> y te escribo por WhatsApp para explicarte cómo usarlas en tu semana.</p>
         <div class="calc-gate-campos"><label>Nombre<input name="nombre" required autocomplete="given-name" maxlength="80"></label>
           <label>WhatsApp<input name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="+502 5555 5555" maxlength="20"></label></div>

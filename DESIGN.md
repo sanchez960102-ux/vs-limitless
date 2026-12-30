@@ -111,7 +111,8 @@ components:
 > - **Color:** gris del cielo de las fotos de carrera `#D9DCDD`, blanco, asfalto `#16181A` y rojo `#E10600`. El rojo marca resistencia, el plan recomendado y nada más.
 > - **Fotos:** blanco y negro con el jersey en rojo. En la portada, Vic va recortado delante del título.
 > - **Pieza principal:** la semana de ejemplo (`semana.js`). La altura de cada barra son los minutos de la sesión.
-> - **Movimiento:** solo se estira "resistencia" al cargar; lo demás responde a un toque.
+> - **Movimiento** (`efectos.js`, sin librerías): cada escena responde al scroll. Se entra a la foto por las letras de "Entreno lo que te pido", los pasos se deslizan de lado, el teléfono se queda y la tarjeta clave sale de la pantalla, la foto del lago se acerca, la banda se abre a pantalla completa y Base y Élite salen de detrás de Limitless. Con "reducir movimiento" todo queda fijo y completo.
+> - **Solicitud:** vive en `/aplicar/` por etapas (`solicitud.js`). Acepta `?plan=Base&meta=correr&evento=1`. Las ligas viejas a `/#aplicar` redirigen solas.
 
 
 ## Personalidad

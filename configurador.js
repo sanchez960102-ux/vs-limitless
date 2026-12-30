@@ -1,7 +1,6 @@
 // "Arma tu plan": 3 preguntas, el plan que conviene con su precio y el formulario ya lleno.
 (function () {
   var raiz = document.getElementById('arma-plan');
-  var form = document.getElementById('form');
   if (!raiz) return;
   var cfg = window.VSL_CONFIG || {};
   var precios = cfg.precios || { Base: 300, Limitless: 450, 'Élite': 950 };
@@ -66,19 +65,14 @@
       (desc ? '<p class="ap-nota">' + P.nombre + ' −' + desc + '%. Desde el segundo mes: ' + fmt(base) + '.</p>' : '') +
       '<p class="ap-porque">' + x.porque + '</p>' +
       '<ul class="ap-incluye">' + INCLUYE[x.plan].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-      '<a href="#aplicar" class="btn btn-full ap-cta">' + (enEspera ? 'Unirme a la lista de espera' : 'Aplicar a ' + x.plan) + '</a>' +
-      '<p class="ap-mini">Tus respuestas pasan solas al formulario.</p>';
+      '<a href="' + liga(x.plan) + '" class="btn btn-full ap-cta">' + (enEspera ? 'Unirme a la lista de espera' : 'Aplicar a ' + x.plan) + '</a>' +
+      '<p class="ap-mini">Tus respuestas pasan solas a la solicitud.</p>';
     res.classList.add('ap-listo');
-    res.querySelector('.ap-cta').addEventListener('click', function () { llenar(x.plan); });
   }
 
-  function llenar(plan) {
-    if (!form) return;
-    var radio = form.querySelector('input[name="plan"][value="' + plan + '"]'); if (radio) radio.checked = true;
-    var sel = form.querySelector('select[name="objetivo"]'); if (sel) sel.value = r.objetivo;
-    var meta = form.querySelector('input[name="meta"]');
-    if (meta && !meta.value && r.fecha === 'si') meta.placeholder = 'Ej. Mi primer 21K en junio: escribe tu evento y su fecha';
-  }
+  // Las respuestas viajan en la liga a /aplicar
+  var CLAVES = { 'Empezar a entrenar desde cero': 'cero', 'Objetivo estético: músculo o grasa': 'fisico', 'Running o resistencia': 'correr', 'Preparación física para un deporte o prueba': 'fecha' };
+  function liga(plan) { return '/aplicar/?plan=' + encodeURIComponent(plan) + '&meta=' + CLAVES[r.objetivo] + (r.fecha === 'si' ? '&evento=1' : ''); }
 
   raiz.innerHTML = '<div class="ap-preg">' + PREG.map(function (q, i) {
     return '<fieldset class="ap-q"><legend><span>0' + (i + 1) + '</span>' + q.t + '</legend><div class="ap-ops">' +

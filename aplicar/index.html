@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplica al Equipo Limitless | VS Limitless</title>
+<meta name="description" content="Solicitud para entrenar con Vic Sánchez: cuatro pasos cortos. Vic lee cada aplicación y responde en menos de 48 horas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vs-limitless.vercel.app/aplicar">
+<meta property="og:title" content="Aplica al Equipo Limitless">
+<meta property="og:description" content="Coaching de fuerza y resistencia con Vic Sánchez. Cuatro pasos cortos.">
+<meta property="og:image" content="https://vs-limitless.vercel.app/img/v3/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D9DCDD">
+<link rel="icon" href="/img/vs-limitless-perfil.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="pag-aplicar">
+
+<header class="top">
+  <a href="/" class="top-logo" aria-label="VS Limitless, inicio"><img src="/img/vs-limitless-horizontal-oscuro.svg" alt="VS Limitless" width="217" height="64"></a>
+  <nav class="top-nav" aria-label="Navegación"><a href="/" class="volver">Volver a la página</a></nav>
+</header>
+
+<main class="sol">
+  <div class="sol-foto"><img src="/img/v3/medalla.webp" alt="Vic Sánchez con su medalla de duatlón" width="800" height="1000" fetchpriority="high"></div>
+  <div class="sol-cuerpo" id="aplicar">
+    <div class="sol-cab" id="sol-cab">
+      <h1 class="h-l">Aplica al Equipo Limitless.</h1>
+      <p class="lead">Leo cada aplicación yo. Si veo que te puedo ayudar, te escribo en menos de 48 horas para una llamada de 15 minutos, y tu plan llega 48 horas después de confirmar.</p>
+    </div>
+  <form id="form" novalidate>
+    <div class="avance" id="avance" hidden><p id="avance-t" aria-live="polite"></p><div class="avance-b"><span></span></div></div>
+    <div class="etapa">
+    <fieldset>
+      <legend>Tus datos</legend>
+      <div class="grid2">
+        <label>Nombre completo<input name="nombre" required autocomplete="name"></label>
+        <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" required autocomplete="tel" placeholder="+502"></label>
+        <label>Ciudad y país<input name="ciudad" required></label>
+        <label>Edad<input name="edad" type="number" min="16" max="90" required></label>
+      </div>
+    </fieldset>
+    </div>
+    <div class="etapa">
+    <fieldset>
+      <legend>Tu objetivo</legend>
+      <label>¿Qué quieres lograr?
+        <select name="objetivo" required>
+          <option value="">Elige una opción</option>
+          <option>Empezar a entrenar desde cero</option>
+          <option>Objetivo estético: músculo o grasa</option>
+          <option>Running o resistencia</option>
+          <option>Preparación física para un deporte o prueba</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label>Tu meta en una frase, con fecha si la tienes<input name="meta" required placeholder="Ej. Correr mis primeros 10K en abril"></label>
+      <div class="grid2">
+        <label>¿Cómo entrenas hoy?
+          <select name="nivel" required>
+            <option value="">Elige una opción</option>
+            <option>No entreno</option>
+            <option>Entreno a veces, sin plan</option>
+            <option>Entreno constante, sin plan</option>
+            <option>Entreno con plan desde hace más de un año</option>
+          </select>
+        </label>
+        <label>¿Cuántos días por semana puedes entrenar?
+          <select name="dias" required>
+            <option value="">Elige una opción</option>
+            <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" role="group" aria-label="Dónde entrenas">
+        <span class="chips-l">¿Dónde entrenas?</span>
+        <label class="chip"><input type="checkbox" name="lugar" value="Gimnasio"><span>Gimnasio</span></label>
+        <label class="chip"><input type="checkbox" name="lugar" value="Casa"><span>Casa</span></label>
+        <label class="chip"><input type="checkbox" name="lugar" value="Aire libre"><span>Aire libre</span></label>
+      </div>
+      <label>¿Alguna lesión o condición que deba saber?<input name="lesiones" placeholder="Si no, escribe «ninguna»" required></label>
+    </fieldset>
+    </div>
+    <div class="etapa">
+    <fieldset>
+      <legend>Tu compromiso</legend>
+      <p class="ayuda">Una o dos oraciones en cada respuesta son suficientes. Lo que importa es que sean honestas.</p>
+      <label>¿Por qué ahora? ¿Qué cambió?<textarea name="por_que_ahora" rows="3" required minlength="20"></textarea></label>
+      <label>Piensa en la última vez que dejaste de entrenar. ¿Qué pasó?<textarea name="ultima_vez" rows="3" required minlength="20"></textarea></label>
+      <label>En la semana 3 te enfermas, el trabajo explota y no ves cambios. ¿Qué haces?<textarea name="semana_mala" rows="3" required minlength="20"></textarea></label>
+      <label class="rango">Del 1 al 10, ¿qué tan dispuesto estás a seguir 12 semanas aunque haya semanas malas?
+        <span class="rango-fila"><input type="range" name="compromiso" min="1" max="10" value="7" id="rango"><output for="rango" id="rango-v">7</output></span>
+      </label>
+    </fieldset>
+    </div>
+    <div class="etapa">
+    <fieldset>
+      <legend>Tu plan</legend>
+      <div class="chips" role="radiogroup" aria-label="Plan de interés">
+        <label class="chip"><input type="radio" name="plan" value="Base" required><span>Base, Q300</span></label>
+        <label class="chip"><input type="radio" name="plan" value="Limitless" checked><span>Limitless, Q450</span></label>
+        <label class="chip"><input type="radio" name="plan" value="Élite"><span>Élite, Q950</span></label>
+        <label class="chip"><input type="radio" name="plan" value="No sé"><span>Aún no sé</span></label>
+      </div>
+      <label class="check"><input type="checkbox" name="acepta" required><span>Entiendo que Limitless y Élite tienen un compromiso mínimo de 3 meses, y que mis respuestas solo las lee Vic para evaluar mi aplicación.</span></label>
+    </fieldset>
+    <button class="btn btn-full" type="submit" id="enviar">Enviar mi aplicación</button>
+    </div>
+    <p class="form-msg" id="msg" role="status" aria-live="polite"></p>
+    <div class="etapa-nav" id="etapa-nav" hidden><button type="button" class="btn btn-linea" id="atras">Atrás</button><button type="button" class="btn" id="seguir">Continuar</button></div>
+  </form>
+
+  <div class="gracias" id="gracias" hidden>
+    <h2 class="h-l">Recibí tu aplicación.</h2>
+    <p>La leo yo. Si veo que puedo ayudarte, te escribo en menos de 48 horas para agendar 15 minutos.</p>
+    <a href="/app/?demo" class="btn">Ver la app por dentro</a>
+  </div>
+  </div>
+</main>
+
+<script src="/config.js"></script>
+<script src="/solicitud.js"></script>
+<script src="/app.js"></script>
+<script src="/promo.js"></script>
+</body>
+</html>

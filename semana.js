@@ -74,6 +74,7 @@
     });
     $('sem-total').innerHTML = '<b>' + horas(min) + '</b> a la semana: <span class="k-f">' + f + ' de fuerza</span> y <span class="k-r">' + r + ' de resistencia</span>.';
     $('sem-porque').textContent = s.porque;
+    $('sem-cta').href = '/aplicar/?meta=' + meta; // el objetivo llega marcado a la solicitud
     pintarDia();
   }
   dias.addEventListener('click', function (e) { var b = e.target.closest('.dia'); if (b) { dia = +b.dataset.i; pintarDia(); } });
@@ -84,11 +85,6 @@
       document.querySelectorAll('.sem-meta').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       pintar();
     });
-  });
-  // El objetivo elegido llega marcado al formulario
-  $('sem-cta').addEventListener('click', function () {
-    var sel = document.querySelector('#form select[name="objetivo"]');
-    if (sel) sel.value = SEMANAS[meta].objetivo;
   });
   pintar();
 })();
