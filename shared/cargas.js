@@ -66,9 +66,11 @@ export function leerSeries(form, it) {
   for (let k = 0; k < 10; k++) {
     const kgEl = form.querySelector(`[name="kg_${it.id}_${k}"]`); if (!kgEl) break;
     const kg = Number(String(kgEl.value).replace(',', '.')) || 0;
-    const reps = parseInt(form.querySelector(`[name="rp_${it.id}_${k}"]`).value, 10) || 0;
+    const repsEl = form.querySelector(`[name="rp_${it.id}_${k}"]`);
+    // Si anotó kg pero dejó las reps vacías, toma las reps objetivo que se ven en gris (placeholder)
+    const reps = parseInt(repsEl.value, 10) || (kg > 0 ? parseInt(repsEl.placeholder, 10) || 0 : 0);
     if (reps > 0) out.push({ kg, reps });
-    else if (kg > 0) throw new Error(`${it.ejercicio}: te faltan las repeticiones de la serie ${k + 1}.`);
+    else if (kg > 0) { const err = new Error(`${it.ejercicio}: te faltan las repeticiones de la serie ${k + 1}.`); err.campo = repsEl; throw err; }
   }
   return out;
 }
